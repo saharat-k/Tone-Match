@@ -51,6 +51,30 @@ export function Privacy() {
           </li>
         </ul>
       </section>
+
+      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-3 text-sm text-stone-700">
+        <h2 className="text-base font-bold text-stone-900">
+          ⚖️ {t('ข้อสงวนสิทธิ์เครื่องหมายการค้า (Trademark Disclaimer)', 'Trademark Disclaimer')}
+        </h2>
+        <p className="text-xs leading-relaxed text-stone-600">
+          {t(
+            'ชื่อแบรนด์ ชื่อสินค้า และเครื่องหมายการค้าทั้งหมดที่ปรากฏในการแนะนำผลิตภัณฑ์รองพื้น เป็นทรัพย์สินของเจ้าของสิทธิ์แต่ละราย การแสดงชื่อในเว็บไซต์นี้เป็นไปตามหลักการใช้งานโดยชอบธรรม (Nominative Fair Use) เพื่อระบุเฉดสีและเพื่อการศึกษาเท่านั้น โดยมิได้รับการสนับสนุนหรือมีความเกี่ยวข้องทางการค้ากับแบรนด์ดังกล่าว',
+            'All brand names, product names, and trademarks referenced in foundation recommendations are the property of their respective owners. Their display adheres to Nominative Fair Use solely for shade identification and educational purposes, without endorsement or commercial affiliation.'
+          )}
+        </p>
+      </section>
+
+      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-3 text-sm text-stone-700">
+        <h2 className="text-base font-bold text-stone-900">
+          🛡️ {t('ความสอดคล้องตามกฎหมาย PDPA & GDPR', 'PDPA & GDPR Compliance')}
+        </h2>
+        <p className="text-xs leading-relaxed text-stone-600">
+          {t(
+            'ระบบปฏิบัติตามหลักการลดการเก็บข้อมูล (Data Minimization) และความเป็นส่วนตัวโดยการออกแบบ (Privacy by Design) โดยไม่มีการเก็บรวบรวมข้อมูลส่วนบุคคลที่ระบุตัวตนได้ (PII) หรือข้อมูลชีวมาตร (Biometric Templates) ใด ๆ บนเซิร์ฟเวอร์',
+            'ToneMatch adheres to Data Minimization and Privacy by Design principles. No personally identifiable information (PII) or biometric templates are collected or processed on any server.'
+          )}
+        </p>
+      </section>
     </div>
   );
 }

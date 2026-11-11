@@ -12,15 +12,20 @@ async function getVisionFileset() {
 export async function getFaceLandmarker(): Promise<FaceLandmarker> {
   if (!landmarkerPromise) {
     landmarkerPromise = (async () => {
-      const vision = await getVisionFileset();
-      return FaceLandmarker.createFromOptions(vision, {
-        baseOptions: {
-          modelAssetPath: './models/face_landmarker.task',
-        },
-        outputFaceBlendshapes: false,
-        runningMode: 'IMAGE',
-        numFaces: 1,
-      });
+      try {
+        const vision = await getVisionFileset();
+        return await FaceLandmarker.createFromOptions(vision, {
+          baseOptions: {
+            modelAssetPath: './models/face_landmarker.task',
+          },
+          outputFaceBlendshapes: false,
+          runningMode: 'IMAGE',
+          numFaces: 1,
+        });
+      } catch (err) {
+        landmarkerPromise = null;
+        throw err;
+      }
     })();
   }
   return landmarkerPromise;
@@ -40,6 +45,7 @@ export async function getSelfieSegmenter(): Promise<ImageSegmenter | null> {
           outputConfidenceMasks: false,
         });
       } catch {
+        segmenterPromise = null;
         return null;
       }
     })();

@@ -22,6 +22,7 @@ export function Result() {
 
   const [session, setSession] = useState<AnalyzeSkinRequest | null>(() => loadSession());
   const [analysis, setAnalysis] = useState<AnalysisOutput | null>(null);
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
   const [matches, setMatches] = useState<FoundationMatch[]>([]);
   const [thOnly, setThOnly] = useState(false);
   const [showOverrideModal, setShowOverrideModal] = useState(false);
@@ -40,7 +41,9 @@ export function Result() {
         setSelectedMonk(out.monkLevel);
       })
       .catch((err) => {
-        console.error('SkinAnalyzer execution failed:', err);
+        if (!cancelled) {
+          setAnalysisError(err instanceof Error ? err.message : 'Analysis failed');
+        }
       });
     return () => {
       cancelled = true;
@@ -84,6 +87,23 @@ export function Result() {
           className="inline-block rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white"
         >
           {t('ไปหน้าวิเคราะห์สีผิว', 'Go to Analysis')}
+        </Link>
+      </div>
+    );
+  }
+
+  if (analysisError) {
+    return (
+      <div className="max-w-xl mx-auto rounded-2xl border border-rose-200 bg-rose-50 p-8 text-center space-y-4">
+        <h1 className="text-xl font-bold text-rose-900">
+          {t('เกิดข้อผิดพลาดในการประมวลผล', 'Analysis Processing Error')}
+        </h1>
+        <p className="text-xs text-rose-700">{analysisError}</p>
+        <Link
+          to="/analyze"
+          className="inline-block rounded-xl bg-rose-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-rose-800 transition"
+        >
+          {t('ลองใหม่อีกครั้ง', 'Try Again')}
         </Link>
       </div>
     );

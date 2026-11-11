@@ -24,7 +24,11 @@ export function loadSession(): AnalyzeSkinRequest | null {
   try {
     const raw = sessionStorage.getItem(SESSION_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as AnalyzeSkinRequest;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.quizAnswers)) {
+      return null;
+    }
+    return parsed as AnalyzeSkinRequest;
   } catch {
     return null;
   }
