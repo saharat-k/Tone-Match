@@ -97,23 +97,25 @@ export function Result() {
     );
   }
 
-  const monkSwatch =
-    MONK_SCALE.find((m) => m.level === analysis.monkLevel) ?? MONK_SCALE[4];
+  const monkSwatch = MONK_SCALE.find((m) => m.level === analysis.monkLevel) ?? MONK_SCALE[4];
   const palette = getPaletteForProfile(analysis.undertone, analysis.monkLevel);
 
   const undertoneLabel =
     analysis.undertone === 'warm'
       ? t('Warm (โทนอุ่น / เหลืองทอง)', 'Warm (Golden / Yellow / Peach)')
       : analysis.undertone === 'cool'
-      ? t('Cool (โทนเย็น / ชมพู)', 'Cool (Rosy / Pink / Red)')
-      : t('Neutral (โทนกลางสมดุล)', 'Neutral (Balanced)');
+        ? t('Cool (โทนเย็น / ชมพู)', 'Cool (Rosy / Pink / Red)')
+        : t('Neutral (โทนกลางสมดุล)', 'Neutral (Balanced)');
 
   const confidenceLabel =
     analysis.confidence === 'high'
       ? t('สูง (ภาพและแบบสอบถามสอดคล้องกัน)', 'High (Image & Quiz agree)')
       : analysis.confidence === 'medium'
-      ? t('ปานกลาง', 'Medium')
-      : t('ต่ำ (สัญญาณภาพและแบบสอบถามชี้คนละทาง หรือแสงไม่สม่ำเสมอ)', 'Low (Image & Quiz conflict or lighting cast)');
+        ? t('ปานกลาง', 'Medium')
+        : t(
+            'ต่ำ (สัญญาณภาพและแบบสอบถามชี้คนละทาง หรือแสงไม่สม่ำเสมอ)',
+            'Low (Image & Quiz conflict or lighting cast)'
+          );
 
   const applyManualOverride = () => {
     const updated: AnalyzeSkinRequest = {
@@ -144,7 +146,10 @@ export function Result() {
                 Monk {analysis.monkLevel} · {undertoneLabel}
               </h1>
               <div className="text-xs text-stone-600 mt-1">
-                {t('ความมั่นใจ:', 'Confidence:')} <span className="font-semibold">{confidenceLabel}</span> · ITA° = {analysis.itaAngle}° · Model: <code className="text-[11px]">{analysis.modelId}</code>
+                {t('ความมั่นใจ:', 'Confidence:')}{' '}
+                <span className="font-semibold">{confidenceLabel}</span> · ITA° ={' '}
+                {analysis.itaAngle}° · Model:{' '}
+                <code className="text-[11px]">{analysis.modelId}</code>
               </div>
             </div>
           </div>
@@ -193,17 +198,10 @@ export function Result() {
       </section>
 
       {/* Foundation Recommendations Component */}
-      <FoundationMatchesList
-        matches={matches}
-        thOnly={thOnly}
-        onToggleThOnly={setThOnly}
-      />
+      <FoundationMatchesList matches={matches} thOnly={thOnly} onToggleThOnly={setThOnly} />
 
       {/* Makeup Color Palettes Component */}
-      <ColorPaletteDisplay
-        undertone={analysis.undertone}
-        palette={palette}
-      />
+      <ColorPaletteDisplay undertone={analysis.undertone} palette={palette} />
 
       <p className="text-center text-xs text-stone-500">
         ⓘ{' '}

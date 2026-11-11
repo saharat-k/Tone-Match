@@ -19,7 +19,10 @@ export function ColorPaletteDisplay({ undertone, palette }: Props) {
     <section className="rounded-3xl border border-stone-200 bg-white p-6 md:p-8 shadow-xs space-y-6">
       <div>
         <h2 className="text-xl font-bold text-stone-900">
-          {t('พาเลทสีลิปสติก บลัชออน และอายแชโดว์ที่เหมาะกับคุณ', 'Recommended Lip, Blush & Eyeshadow Palettes')}
+          {t(
+            'พาเลทสีลิปสติก บลัชออน และอายแชโดว์ที่เหมาะกับคุณ',
+            'Recommended Lip, Blush & Eyeshadow Palettes'
+          )}
         </h2>
         <p className="text-xs text-stone-500">
           {t(
@@ -32,10 +35,11 @@ export function ColorPaletteDisplay({ undertone, palette }: Props) {
       {categories.map((cat) => {
         const group = palette[cat.key];
         return (
-          <div key={cat.key} className="space-y-3 border-t border-stone-100 pt-4 first:border-t-0 first:pt-0">
-            <h3 className="text-sm font-bold text-stone-900">
-              {t(cat.titleTh, cat.titleEn)}
-            </h3>
+          <div
+            key={cat.key}
+            className="space-y-3 border-t border-stone-100 pt-4 first:border-t-0 first:pt-0"
+          >
+            <h3 className="text-sm font-bold text-stone-900">{t(cat.titleTh, cat.titleEn)}</h3>
             <div className="grid md:grid-cols-3 gap-4">
               <div className="md:col-span-2 space-y-2">
                 <div className="text-xs font-semibold text-emerald-800">

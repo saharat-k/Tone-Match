@@ -43,10 +43,7 @@ export function OverrideMonkModal({
                 : 'border-stone-200 bg-white hover:border-stone-400'
             }`}
           >
-            <div
-              className="h-8 w-full rounded"
-              style={{ backgroundColor: m.hex }}
-            />
+            <div className="h-8 w-full rounded" style={{ backgroundColor: m.hex }} />
             <div className="mt-1 text-[11px] font-bold">MST {m.level}</div>
           </button>
         ))}
@@ -55,7 +52,10 @@ export function OverrideMonkModal({
       {hasFeatures && (
         <div className="space-y-2 text-xs">
           <div className="font-semibold text-stone-800">
-            {t('เลือกวิธีคำนวณอันเดอร์โทนเมื่อเปลี่ยนระดับความสว่าง L*:', 'How should undertone be recalculated?')}
+            {t(
+              'เลือกวิธีคำนวณอันเดอร์โทนเมื่อเปลี่ยนระดับความสว่าง L*:',
+              'How should undertone be recalculated?'
+            )}
           </div>
           <label className="flex items-center gap-2 cursor-pointer">
             <input

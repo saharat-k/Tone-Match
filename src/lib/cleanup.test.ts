@@ -6,10 +6,7 @@ describe('Resource Cleanup Utilities', () => {
     const stopMock1 = vi.fn();
     const stopMock2 = vi.fn();
     const fakeStream = {
-      getTracks: () => [
-        { stop: stopMock1 },
-        { stop: stopMock2 },
-      ],
+      getTracks: () => [{ stop: stopMock1 }, { stop: stopMock2 }],
     } as unknown as MediaStream;
 
     stopMediaStream(fakeStream);

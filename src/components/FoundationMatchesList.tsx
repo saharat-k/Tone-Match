@@ -59,7 +59,8 @@ export function FoundationMatchesList({ matches, thOnly, onToggleThOnly }: Props
                 {item.shade.product}
               </div>
               <div className="text-xs text-stone-700 font-medium">
-                {t('เฉด:', 'Shade:')} <span className="font-bold">{item.shade.specific}</span> ({item.shade.undertone})
+                {t('เฉด:', 'Shade:')} <span className="font-bold">{item.shade.specific}</span> (
+                {item.shade.undertone})
               </div>
             </div>
             <div className="pt-2 border-t border-stone-200/80 flex items-center justify-between text-[11px] text-stone-500 font-mono">

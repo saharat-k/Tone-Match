@@ -15,9 +15,7 @@ export function Analyze() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  const [useManualMode, setUseManualMode] = useState(
-    searchParams.get('mode') === 'manual'
-  );
+  const [useManualMode, setUseManualMode] = useState(searchParams.get('mode') === 'manual');
   const [manualMonk, setManualMonk] = useState<MonkLevel>(4);
   const [features, setFeatures] = useState<SkinFeatureVector | null>(null);
   const [qualityIssues, setQualityIssues] = useState<QualityIssue[]>([]);
@@ -166,7 +164,10 @@ export function Analyze() {
       <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold text-stone-900">
-            {t('ขั้นตอนที่ 1: วัดระดับสีผิวจากใบหน้า (หรือเลือกเฉดเอง)', 'Step 1: Measure Facial Skin Tone (or Pick Manually)')}
+            {t(
+              'ขั้นตอนที่ 1: วัดระดับสีผิวจากใบหน้า (หรือเลือกเฉดเอง)',
+              'Step 1: Measure Facial Skin Tone (or Pick Manually)'
+            )}
           </h2>
           <div className="flex rounded-lg border border-stone-200 p-0.5 text-xs font-medium">
             <button
@@ -214,16 +215,25 @@ export function Analyze() {
                 <div className="space-y-2 text-sm">
                   {isAnalyzingImg && (
                     <div className="text-stone-700 font-medium">
-                      ⏳ {t('กำลังสกัดพิกเซลผิว 4 จุดและปรับสมดุลแสงขาว...', 'Extracting 4 skin regions & calibrating white balance...')}
+                      ⏳{' '}
+                      {t(
+                        'กำลังสกัดพิกเซลผิว 4 จุดและปรับสมดุลแสงขาว...',
+                        'Extracting 4 skin regions & calibrating white balance...'
+                      )}
                     </div>
                   )}
                   {features && !isAnalyzingImg && (
                     <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 space-y-1 text-xs text-emerald-950">
                       <div className="font-semibold">
-                        ✅ {t(`สกัดสีผิวสำเร็จ (${features.validRoiCount}/4 จุดผ่านเกณฑ์ ΔE2000 ≤ 6.0)`, `Skin extracted (${features.validRoiCount}/4 ROIs coherent)`)}
+                        ✅{' '}
+                        {t(
+                          `สกัดสีผิวสำเร็จ (${features.validRoiCount}/4 จุดผ่านเกณฑ์ ΔE2000 ≤ 6.0)`,
+                          `Skin extracted (${features.validRoiCount}/4 ROIs coherent)`
+                        )}
                       </div>
                       <div className="font-mono">
-                        CIELAB: L*={features.aggregatedLab.L} a*={features.aggregatedLab.a} b*={features.aggregatedLab.b} · ITA°={features.itaAngleDeg}°
+                        CIELAB: L*={features.aggregatedLab.L} a*={features.aggregatedLab.a} b*=
+                        {features.aggregatedLab.b} · ITA°={features.itaAngleDeg}°
                       </div>
                       <div className="font-mono text-[11px] text-emerald-800">
                         WB Gains: [{features.whiteBalanceGains.join(', ')}]
@@ -250,10 +260,7 @@ export function Analyze() {
             )}
           </div>
         ) : (
-          <MonkScalePicker
-            selectedLevel={manualMonk}
-            onSelect={(lvl) => setManualMonk(lvl)}
-          />
+          <MonkScalePicker selectedLevel={manualMonk} onSelect={(lvl) => setManualMonk(lvl)} />
         )}
       </section>
 
@@ -261,7 +268,10 @@ export function Analyze() {
       <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-5 shadow-xs">
         <div className="space-y-1">
           <h2 className="text-lg font-semibold text-stone-900">
-            {t('ขั้นตอนที่ 2: แบบสอบถามยืนยันอันเดอร์โทน (4 ข้อ)', 'Step 2: Undertone Confirmation Quiz (4 Questions)')}
+            {t(
+              'ขั้นตอนที่ 2: แบบสอบถามยืนยันอันเดอร์โทน (4 ข้อ)',
+              'Step 2: Undertone Confirmation Quiz (4 Questions)'
+            )}
           </h2>
           <p className="text-xs text-stone-600">
             {t(
@@ -271,10 +281,7 @@ export function Analyze() {
           </p>
         </div>
 
-        <UndertoneQuiz
-          answers={quizAnswers}
-          onChange={updateQuizAnswer}
-        />
+        <UndertoneQuiz answers={quizAnswers} onChange={updateQuizAnswer} />
       </section>
 
       {/* Submit Action */}

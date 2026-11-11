@@ -27,8 +27,18 @@ export function CameraCapture({
           {t('คำแนะนำก่อนถ่ายเพื่อให้สีผิวแม่นยำที่สุด:', 'Tips for accurate skin color measurement:')}
         </div>
         <ul className="list-disc pl-4 space-y-0.5">
-          <li>{t('ถอดแว่นตา เปิดผมหน้าม้าให้เห็นหน้าผาก และใช้หน้าสด', 'Remove glasses, pull back bangs, and use bare skin')}</li>
-          <li>{t('หันหน้าเข้าหาแสงธรรมชาติ (ริมหน้าต่าง) เลี่ยงไฟสีส้มจัดหรือไฟนีออนมืด', 'Face natural daylight; avoid strong yellow bulbs or dim rooms')}</li>
+          <li>
+            {t(
+              'ถอดแว่นตา เปิดผมหน้าม้าให้เห็นหน้าผาก และใช้หน้าสด',
+              'Remove glasses, pull back bangs, and use bare skin'
+            )}
+          </li>
+          <li>
+            {t(
+              'หันหน้าเข้าหาแสงธรรมชาติ (ริมหน้าต่าง) เลี่ยงไฟสีส้มจัดหรือไฟนีออนมืด',
+              'Face natural daylight; avoid strong yellow bulbs or dim rooms'
+            )}
+          </li>
         </ul>
       </div>
 
@@ -62,12 +72,7 @@ export function CameraCapture({
 
         <label className="cursor-pointer rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50 transition">
           📁 {t('อัปโหลดรูปหน้าตรง', 'Upload Photo')}
-          <input
-            type="file"
-            accept="image/*"
-            onChange={onFileUpload}
-            className="hidden"
-          />
+          <input type="file" accept="image/*" onChange={onFileUpload} className="hidden" />
         </label>
       </div>
 

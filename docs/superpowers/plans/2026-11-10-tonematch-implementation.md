@@ -5,13 +5,15 @@
 **Goal:** Build ToneMatch, a zero-training, privacy-first bilingual (TH/EN) web app that uses **pre-trained Google MediaPipe models** (`face_landmarker.task` + `selfie_multiclass_256x256.tflite`), **Color Science (CIELAB, ITA°, CIEDE2000)**, and **Zero-Training Distance-Weighted k-NN ($k=15$) over 6,816 foundation shades (`allShades.csv`)** to analyze skin depth (Monk 1–10) and undertone (Warm/Cool/Neutral) and recommend matching cosmetics, with pluggable async interfaces (`SkinAnalyzer`, `ProductMatcher`, `WhiteBalanceStrategy`) ready for external Pre-trained Models or REST APIs.
 
 **Architecture:** Three-layer decoupled design requiring **zero custom model training**:
+
 1. **Pre-trained Browser Vision Layer:** Uses Google MediaPipe's pre-trained `face_landmarker.task` (478 3D landmarks) and `selfie_multiclass_256x256.tflite` (6-class segmentation masking `Face Skin (3)` vs `Hair/Bangs (1)`, `Clothes (4)`, `Glasses/Accessories (5)`, and `Background (0)`) to extract an anonymized 18-feature `SkinFeatureVector`.
 2. **Zero-Training Hybrid Analyzer & Pluggable Contracts (`src/lib/contracts.ts`):** By default runs `HybridZeroTrainingAnalyzer` in-browser (combining 50% CIELAB Hue Angle $h_{ab}$ + 50% Distance-Weighted CIEDE2000 $k$-NN over `allShades.csv`, fused 60/40 with the 4-question undertone quiz). Can switch via `.env` (`VITE_ANALYZER_MODE`, `VITE_MATCHER_MODE`) to `RemoteApiAnalyzer` / `RemoteCatalogMatcher` (e.g., bridging to Hugging Face pre-trained models `haic-hmgu/monk-skin-tone-prediction-swin-t` or `jiwoonkim00/personal-color-classifier`).
 3. **Static React + TypeScript UI:** Uses `createHashRouter` and `sessionStorage` (numeric state only) for GitHub Pages deployment.
 
-**Tech Stack:** Vite, React 19, TypeScript, Tailwind CSS v4, `react-router` (`createHashRouter`), `@mediapipe/tasks-vision`, Vitest. *(Ponytail cuts: no `culori`, no `i18next`, no `papaparse` — pure TypeScript color math, 30-line i18n context, and a 25-line RFC-4180 CSV parser).*
+**Tech Stack:** Vite, React 19, TypeScript, Tailwind CSS v4, `react-router` (`createHashRouter`), `@mediapipe/tasks-vision`, Vitest. _(Ponytail cuts: no `culori`, no `i18next`, no `papaparse` — pure TypeScript color math, 30-line i18n context, and a 25-line RFC-4180 CSV parser)._
 
 **Spec:**
+
 - `docs/superpowers/specs/2026-11-10-tonematch-design.md`
 - `docs/superpowers/specs/2026-11-11-ml-api-extensibility-guide.md`
 - `docs/api-contract.openapi.yaml`
@@ -28,7 +30,7 @@
 
 ## Review Focus
 
-1. **Zero/near-zero $b^*$ in $\text{ITA}^\circ$ calculation:** When $b^* = 0$, $\arctan((L^* - 50) / b^*)$ must use `Math.atan2(L - 50, b)` instead of division so it never returns `NaN` (tested in Task 1).
+1. **Zero/near-zero $b^\*$ in $\text{ITA}^\circ$ calculation:** When $b^* = 0$, $\arctan((L^* - 50) / b^*)$ must use `Math.atan2(L - 50, b)` instead of division so it never returns `NaN` (tested in Task 1).
 2. **MAC `NC` / `NW` inverted shade codes:** `MAC Studio Fix NC30` must classify as `warm` and `NW25` as `cool`, while generic codes like `240C` do not falsely override chromatic hue when `C` is ambiguous (tested in Task 2).
 3. **Malformed CSV rows & duplicate shades:** Rows with missing/invalid hex codes or duplicate `brand + product + specific` must be dropped cleanly during build (tested in Task 2).
 4. **Segmentation mask + Occluded ROI rejection (bangs / eyeglasses):** Pixels where `selfie_multiclass_256x256` class is `1 (Hair)`, `4 (Clothes)`, or `5 (Glasses/Accessories)` must be excluded before ROI aggregation, and any ROI differing from the group median by $\Delta E_{2000} > 6.0$ must be discarded automatically (tested in Task 3).
@@ -62,12 +64,14 @@
 ### Task 1: Project Setup, Pluggable Contracts & Verified Color Science Core (`src/lib/contracts.ts` & `src/lib/color.ts`)
 
 **Files:**
+
 - Create: `package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`
 - Create: `src/lib/contracts.ts`
 - Create: `src/lib/color.ts`
 - Test: `src/lib/color.test.ts`
 
 **Interfaces:**
+
 - Produces in `src/lib/contracts.ts`:
   - `export interface RGB { r: number; g: number; b: number }` (`0..255`)
   - `export interface Lab { L: number; a: number; b: number }`
@@ -115,6 +119,7 @@ git commit -m "feat(core): add pluggable ML/API contracts and verified CIELAB/CI
 ### Task 2: Data Verification Pipeline, Zero-Training Weighted k-NN & `StaticJsonMatcher` (`scripts/build-shades.ts` & `src/lib/shades.ts`)
 
 **Files:**
+
 - Create: `src/data/th-brands.json`
 - Create: `src/lib/shades.ts`
 - Create: `scripts/build-shades.ts`
@@ -122,6 +127,7 @@ git commit -m "feat(core): add pluggable ML/API contracts and verified CIELAB/CI
 - Test: `src/lib/shades.test.ts`
 
 **Interfaces:**
+
 - Consumes: `Lab`, `Undertone`, `MonkLevel`, `ProductMatcher`, `FoundationShade`, `FoundationMatch` from `src/lib/contracts.ts`; color helpers from `src/lib/color.ts`
 - Produces:
   - `export function classifyShadeUndertone(brand: string, description: string, specific: string, lab: Lab): Undertone`
@@ -132,6 +138,7 @@ git commit -m "feat(core): add pluggable ML/API contracts and verified CIELAB/CI
 - [ ] **Step 1: Write the failing tests in `src/lib/shades.test.ts`**
 
 Test:
+
 1. `MAC NC30` -> `'warm'`, `MAC NW25` -> `'cool'`, `M·A·C NC42` -> `'warm'` (Review Focus #2).
 2. Explicit `description` keywords (`warm/golden`, `cool/rosy`, `neutral`) before CIELAB hue fallback.
 3. Lightness gate `|ΔL*| <= 6.0` prevents wrong-depth shades from winning via undertone bonus.
@@ -163,10 +170,12 @@ git commit -m "feat(data): build verified foundation catalog, Zero-Training k-NN
 ### Task 3: Pre-trained Multiclass Segmentation Masking, 4-ROI Extraction & `WhiteBalanceStrategy` (`src/lib/vision.ts`)
 
 **Files:**
+
 - Create: `src/lib/vision.ts`
 - Test: `src/lib/vision.test.ts`
 
 **Interfaces:**
+
 - Consumes: `RGB`, `Lab`, `RoiName`, `RoiSample`, `SegmentationClass`, `SkinFeatureVector`, `WhiteBalanceStrategy` from `src/lib/contracts.ts`; `rgbToLab`, `deltaE2000`, `calcItaAngle`, `neutralHueBaseline` from `src/lib/color.ts`
 - Produces:
   - `export class ScleraShadesOfGrayWB implements WhiteBalanceStrategy`
@@ -178,6 +187,7 @@ git commit -m "feat(data): build verified foundation catalog, Zero-Training k-NN
 - [ ] **Step 1: Write the failing tests in `src/lib/vision.test.ts`**
 
 Test:
+
 1. Clamping white balance gains to `[0.88, 1.15]` and ignoring `Hair (1)` and `Clothes (4)` pixels when `segMask` is provided.
 2. Excluding pixels masked as `Hair (1)` or `Accessories/Glasses (5)` by `selfie_multiclass_256x256` and rejecting any remaining outlier ROI ($\Delta E_{2000} > 6.0$ from group median) (Review Focus #4).
 3. Returning `insufficient_skin_pixels` when fewer than 2 coherent ROIs remain.
@@ -207,12 +217,14 @@ git commit -m "feat(vision): integrate pre-trained multiclass segmentation mask,
 ### Task 4: `HybridZeroTrainingAnalyzer` (Color Science + Weighted k-NN + Quiz Fusion) & 9-Bucket Palettes (`src/lib/scoring.ts` & `src/lib/palettes.ts`)
 
 **Files:**
+
 - Create: `src/lib/scoring.ts`
 - Create: `src/lib/palettes.ts`
 - Create: `src/lib/storage.ts`
 - Test: `src/lib/scoring.test.ts`
 
 **Interfaces:**
+
 - Consumes: `SkinAnalyzer`, `AnalyzeSkinRequest`, `AnalysisOutput`, `SkinFeatureVector` from `src/lib/contracts.ts`
 - Produces:
   - `export class HybridZeroTrainingAnalyzer implements SkinAnalyzer` (combines 50% $S_{\text{hue}}$ + 50% $S_{\text{knn}}$ from `allShades.csv`, then fuses 60% image + 40% quiz)
@@ -247,10 +259,12 @@ git commit -m "feat(scoring): implement HybridZeroTrainingAnalyzer (Hue + k-NN +
 ### Task 5: Pre-trained Model / Remote API Adapter Layer (`src/lib/adapters/remoteApi.ts`)
 
 **Files:**
+
 - Create: `src/lib/adapters/remoteApi.ts`
 - Test: `src/lib/adapters/remoteApi.test.ts`
 
 **Interfaces:**
+
 - Consumes: `SkinAnalyzer`, `ProductMatcher`, `AnalyzeSkinRequest`, `AnalysisOutput`, `FoundationMatch` from `src/lib/contracts.ts`
 - Produces:
   - `export class RemoteApiAnalyzer implements SkinAnalyzer`
@@ -284,6 +298,7 @@ git commit -m "feat(adapters): add RemoteApiAnalyzer, RemoteCatalogMatcher, and 
 ### Task 6: Bilingual UI & Self-Hosted Pre-trained MediaPipe Models (`src/pages/*`)
 
 **Files:**
+
 - Create: `public/404.html`, `scripts/download-model.ts` (downloads both `face_landmarker.task` and `selfie_multiclass_256x256.tflite` + WASM to `public/models/`)
 - Create: `src/lib/i18n.tsx`, `src/lib/mediapipe.ts`
 - Create: `src/pages/Home.tsx`, `src/pages/Analyze.tsx`, `src/pages/Result.tsx`, `src/pages/Method.tsx`, `src/pages/Privacy.tsx`
@@ -310,14 +325,16 @@ git commit -m "feat(ui): complete bilingual ToneMatch web app with dual pre-trai
 ### Task 7: Zero-Training Analyzer Benchmark & Lighting Evaluation (`scripts/benchmark-analyzers.ts`)
 
 **Files:**
+
 - Create: `scripts/benchmark-analyzers.ts`
 - Create: `docs/evaluation-report.md` (generated benchmark tables)
 
 **Interfaces:**
+
 - Consumes: `ColorScienceOnlyAnalyzer`, `HybridZeroTrainingAnalyzer` from `src/lib/scoring.ts`; `computeKnnUndertoneScore` from `src/lib/shades.ts`; `ScleraShadesOfGrayWB`, `filterAndAggregateRois`, `buildSkinFeatureVector` from `src/lib/vision.ts`
 - Produces: Markdown evaluation tables in `docs/evaluation-report.md` comparing:
   1. **WB Off vs WB On (`Sclera + Clamped Shades-of-Gray`)** across 4 lighting conditions and all 10 Monk Skin Tone levels.
-  2. **Pure Color Science ($h_{ab}$ only) vs Hybrid Zero-Training ($h_{ab}$ + `allShades.csv` Weighted k-NN)** on labeled cosmetic swatches and lighting shifts.
+  2. **Pure Color Science ($h\_{ab}$ only) vs Hybrid Zero-Training ($h\_{ab}$ + `allShades.csv` Weighted k-NN)** on labeled cosmetic swatches and lighting shifts.
 
 - [ ] **Step 1: Implement `scripts/benchmark-analyzers.ts`**
 

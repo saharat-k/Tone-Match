@@ -14,9 +14,7 @@ export function UndertoneQuiz({ answers, onChange }: Props) {
     <div className="space-y-5">
       {UNDERTONE_QUIZ_QUESTIONS.map((q, qIdx) => (
         <div key={q.id} className="space-y-2">
-          <div className="text-sm font-medium text-stone-900">
-            {t(q.titleTh, q.titleEn)}
-          </div>
+          <div className="text-sm font-medium text-stone-900">{t(q.titleTh, q.titleEn)}</div>
           <div className="grid sm:grid-cols-3 gap-2">
             {q.options.map((opt) => {
               const active = answers[qIdx] === opt.value;

@@ -3,5 +3,6 @@ dist/
 .superpowers/
 .worktrees/
 data/raw/
+public/models/
 *.log
 .DS_Store

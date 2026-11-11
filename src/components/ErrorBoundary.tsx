@@ -31,7 +31,8 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="max-w-xl mx-auto my-8 rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center space-y-4 text-rose-950">
           <h2 className="text-lg font-bold">เกิดข้อผิดพลาดในการแสดงผล (Application Error)</h2>
           <p className="text-xs text-rose-800">
-            {this.state.error?.message || 'MediaPipe WASM or Rendering Pipeline encountered an issue.'}
+            {this.state.error?.message ||
+              'MediaPipe WASM or Rendering Pipeline encountered an issue.'}
           </p>
           <div className="flex justify-center gap-3 pt-2">
             <button

@@ -18,7 +18,7 @@ paths:
       summary: ตรวจสอบสถานะเซิร์ฟเวอร์และเวอร์ชันของโมเดล ML
       operationId: getHealth
       responses:
-        "200":
+        '200':
           description: เซิร์ฟเวอร์พร้อมใช้งาน
           content:
             application/json:
@@ -31,10 +31,10 @@ paths:
                     enum: [ok]
                   analyzerModelVersion:
                     type: string
-                    example: "xgb-undertone-v1.2.0"
+                    example: 'xgb-undertone-v1.2.0'
                   catalogVersion:
                     type: string
-                    example: "2026.11-th-extended"
+                    example: '2026.11-th-extended'
 
   /v1/analyze-skin:
     post:
@@ -45,15 +45,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnalyzeSkinRequest"
+              $ref: '#/components/schemas/AnalyzeSkinRequest'
       responses:
-        "200":
+        '200':
           description: ผลการวิเคราะห์สีผิวและอันเดอร์โทน
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/AnalyzeSkinResponse"
-        "422":
+                $ref: '#/components/schemas/AnalyzeSkinResponse'
+        '422':
           description: ข้อมูลฟีเจอร์ไม่สมบูรณ์ หรือส่งชิ้นภาพผิวโดยไม่มี userConsentGranted=true
 
   /v1/match-products:
@@ -65,14 +65,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MatchProductsRequest"
+              $ref: '#/components/schemas/MatchProductsRequest'
       responses:
-        "200":
+        '200':
           description: รายการรองพื้นและพาเลทสีแนะนำ
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/MatchProductsResponse"
+                $ref: '#/components/schemas/MatchProductsResponse'
 
 components:
   schemas:
@@ -104,7 +104,7 @@ components:
           type: string
           enum: [forehead, leftCheek, rightCheek, chin]
         lab:
-          $ref: "#/components/schemas/LabColor"
+          $ref: '#/components/schemas/LabColor'
         pixelCount:
           type: integer
           minimum: 0
@@ -134,9 +134,9 @@ components:
       properties:
         schemaVersion:
           type: string
-          enum: ["1.0"]
+          enum: ['1.0']
         aggregatedLab:
-          $ref: "#/components/schemas/LabColor"
+          $ref: '#/components/schemas/LabColor'
         itaAngleDeg:
           type: number
           description: Individual Typology Angle (Chardon et al., 1991)
@@ -172,14 +172,14 @@ components:
         rois:
           type: array
           items:
-            $ref: "#/components/schemas/RoiFeatureSummary"
+            $ref: '#/components/schemas/RoiFeatureSummary'
 
     AnalyzeSkinRequest:
       type: object
       required: [features, quizAnswers]
       properties:
         features:
-          $ref: "#/components/schemas/SkinFeatureVector"
+          $ref: '#/components/schemas/SkinFeatureVector'
         quizAnswers:
           type: array
           items:
@@ -222,7 +222,7 @@ components:
         - modelId
       properties:
         skinLab:
-          $ref: "#/components/schemas/LabColor"
+          $ref: '#/components/schemas/LabColor'
         monkLevel:
           type: integer
           minimum: 1
@@ -262,14 +262,14 @@ components:
               type: number
         modelId:
           type: string
-          example: "color-science-v1"
+          example: 'color-science-v1'
 
     MatchProductsRequest:
       type: object
       required: [skinLab, undertone]
       properties:
         skinLab:
-          $ref: "#/components/schemas/LabColor"
+          $ref: '#/components/schemas/LabColor'
         undertone:
           type: string
           enum: [warm, cool, neutral]
@@ -298,7 +298,8 @@ components:
             properties:
               shade:
                 type: object
-                required: [id, brand, product, specific, hex, lab, undertone, monkLevel, availableInTH]
+                required:
+                  [id, brand, product, specific, hex, lab, undertone, monkLevel, availableInTH]
                 properties:
                   id: { type: string }
                   brand: { type: string }
@@ -306,7 +307,7 @@ components:
                   name: { type: string }
                   specific: { type: string }
                   hex: { type: string }
-                  lab: { $ref: "#/components/schemas/LabColor" }
+                  lab: { $ref: '#/components/schemas/LabColor' }
                   undertone: { type: string, enum: [warm, cool, neutral] }
                   monkLevel: { type: integer, minimum: 1, maximum: 10 }
                   availableInTH: { type: boolean }
