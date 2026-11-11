@@ -1,0 +1,321 @@
+openapi: 3.1.0
+info:
+  title: ToneMatch Skin Analysis & Cosmetic Matching API
+  version: 1.0.0
+  description: |
+    มาตรฐาน API สำหรับเชื่อมต่อระบบ ToneMatch เข้ากับโมเดล Machine Learning ภายนอก (เช่น Python FastAPI / ONNX Server)
+    หรือระบบฐานข้อมูลเครื่องสำอางจริง โดยออกแบบแบบ Feature-First เพื่อไม่ให้ต้องส่งรูปถ่ายใบหน้าเต็มออกจากเครื่องผู้ใช้โดยไม่จำเป็น
+
+servers:
+  - url: http://localhost:8000
+    description: Local Python FastAPI Development Server
+  - url: https://api.tonematch.example.com
+    description: Production API Server
+
+paths:
+  /v1/health:
+    get:
+      summary: ตรวจสอบสถานะเซิร์ฟเวอร์และเวอร์ชันของโมเดล ML
+      operationId: getHealth
+      responses:
+        "200":
+          description: เซิร์ฟเวอร์พร้อมใช้งาน
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, analyzerModelVersion, catalogVersion]
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+                  analyzerModelVersion:
+                    type: string
+                    example: "xgb-undertone-v1.2.0"
+                  catalogVersion:
+                    type: string
+                    example: "2026.11-th-extended"
+
+  /v1/analyze-skin:
+    post:
+      summary: วิเคราะห์ระดับสีผิว (Monk 1-10) และอันเดอร์โทนจาก SkinFeatureVector (และชิ้นภาพผิวย่อยถ้าได้รับความยินยอม)
+      operationId: analyzeSkin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeSkinRequest"
+      responses:
+        "200":
+          description: ผลการวิเคราะห์สีผิวและอันเดอร์โทน
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyzeSkinResponse"
+        "422":
+          description: ข้อมูลฟีเจอร์ไม่สมบูรณ์ หรือส่งชิ้นภาพผิวโดยไม่มี userConsentGranted=true
+
+  /v1/match-products:
+    post:
+      summary: ค้นหาและจัดอันดับรองพื้นและพาเลทสีที่เหมาะสมกับค่าสีผิวและอันเดอร์โทน
+      operationId: matchProducts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MatchProductsRequest"
+      responses:
+        "200":
+          description: รายการรองพื้นและพาเลทสีแนะนำ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatchProductsResponse"
+
+components:
+  schemas:
+    LabColor:
+      type: object
+      required: [L, a, b]
+      properties:
+        L:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: ค่าความสว่าง CIELAB L* (0..100)
+        a:
+          type: number
+          minimum: -128
+          maximum: 127
+          description: แกนสีแดง-เขียว CIELAB a*
+        b:
+          type: number
+          minimum: -128
+          maximum: 127
+          description: แกนสีเหลือง-น้ำเงิน CIELAB b*
+
+    RoiFeatureSummary:
+      type: object
+      required: [name, lab, pixelCount, rejected, deltaEFromMedian]
+      properties:
+        name:
+          type: string
+          enum: [forehead, leftCheek, rightCheek, chin]
+        lab:
+          $ref: "#/components/schemas/LabColor"
+        pixelCount:
+          type: integer
+          minimum: 0
+        rejected:
+          type: boolean
+        deltaEFromMedian:
+          type: number
+          minimum: 0
+
+    SkinFeatureVector:
+      type: object
+      description: |
+        เวกเตอร์ฟีเจอร์เชิงตัวเลขล้วนที่สกัดจากเบราว์เซอร์ (ไม่มีภาพใบหน้า)
+        ใช้เป็นข้อมูลนำเข้าหลักสำหรับเทรนและพยากรณ์ด้วยโมเดล Machine Learning
+      required:
+        - schemaVersion
+        - aggregatedLab
+        - itaAngleDeg
+        - hueAngleDeg
+        - chromaCab
+        - neutralBaselineDeltaH
+        - roiDispersionDeltaE
+        - validRoiCount
+        - whiteBalanceGains
+        - scleraReferenceValid
+        - rois
+      properties:
+        schemaVersion:
+          type: string
+          enum: ["1.0"]
+        aggregatedLab:
+          $ref: "#/components/schemas/LabColor"
+        itaAngleDeg:
+          type: number
+          description: Individual Typology Angle (Chardon et al., 1991)
+        hueAngleDeg:
+          type: number
+          description: มุมสีผิว h_ab = atan2(b*, a*) * 180 / pi
+        chromaCab:
+          type: number
+          description: ความอิ่มตัวเม็ดสีผิว C*_ab = sqrt(a*^2 + b*^2)
+        neutralBaselineDeltaH:
+          type: number
+          description: ส่วนต่างมุมสีเทียบกับเส้นค่ากลางของความสว่าง L* นั้น
+        roiDispersionDeltaE:
+          type: number
+          description: ค่าเฉลี่ย ΔE2000 ระหว่างจุดเก็บผิวที่ผ่านเกณฑ์ (ใช้วัดความสม่ำเสมอของแสง)
+        validRoiCount:
+          type: integer
+          minimum: 0
+          maximum: 4
+        whiteBalanceGains:
+          type: array
+          items:
+            type: number
+          minItems: 3
+          maxItems: 3
+          description: ตัวคูณแก้สมดุลแสงขาว [gR, gG, gB] ที่ผ่านการจำกัดเพดาน [0.88, 1.15]
+        scleraReferenceValid:
+          type: boolean
+          description: มีพิกเซลตาขาวที่ผ่านเกณฑ์ช่วยปรับสมดุลแสงขาวหรือไม่
+        ambientLuminanceMean:
+          type: number
+          description: ความสว่างเฉลี่ยของภาพรวม (0..255)
+        rois:
+          type: array
+          items:
+            $ref: "#/components/schemas/RoiFeatureSummary"
+
+    AnalyzeSkinRequest:
+      type: object
+      required: [features, quizAnswers]
+      properties:
+        features:
+          $ref: "#/components/schemas/SkinFeatureVector"
+        quizAnswers:
+          type: array
+          items:
+            type: integer
+            enum: [-1, 0, 1]
+          minItems: 4
+          maxItems: 4
+          description: คำตอบแบบสอบถามอันเดอร์โทน 4 ข้อ (-1=Cool, 0=ไม่แน่ใจ/กลาง, +1=Warm)
+        manualMonkLevel:
+          type: integer
+          minimum: 1
+          maximum: 10
+        overrideMode:
+          type: string
+          enum: [none, lightness_only, replace_all]
+          default: none
+        userConsentGranted:
+          type: boolean
+          default: false
+          description: ต้องเป็น true เท่านั้นหากมีการแนบ skinPatches มาด้วย
+        skinPatchesBase64:
+          type: array
+          description: (ตัวเลือกสำหรับโมเดล CNN/ViT) ภาพตัดเฉพาะเนื้อผิวขนาด 64x64 พิกเซล ไม่เห็นโครงหน้า
+          items:
+            type: string
+            format: byte
+
+    AnalyzeSkinResponse:
+      type: object
+      required:
+        - skinLab
+        - monkLevel
+        - itaAngle
+        - sImg
+        - sQuiz
+        - sTotal
+        - undertone
+        - confidence
+        - hasConflict
+        - modelId
+      properties:
+        skinLab:
+          $ref: "#/components/schemas/LabColor"
+        monkLevel:
+          type: integer
+          minimum: 1
+          maximum: 10
+        itaAngle:
+          type: number
+        sImg:
+          type: number
+          nullable: true
+          minimum: -1
+          maximum: 1
+        sQuiz:
+          type: number
+          minimum: -1
+          maximum: 1
+        sTotal:
+          type: number
+          minimum: -1
+          maximum: 1
+        undertone:
+          type: string
+          enum: [warm, cool, neutral]
+        confidence:
+          type: string
+          enum: [high, medium, low]
+        hasConflict:
+          type: boolean
+        probabilities:
+          type: object
+          description: ค่าความน่าจะเป็นจากโมเดล ML (ถ้าประมวลผลด้วย Classifier)
+          properties:
+            warm:
+              type: number
+            cool:
+              type: number
+            neutral:
+              type: number
+        modelId:
+          type: string
+          example: "color-science-v1"
+
+    MatchProductsRequest:
+      type: object
+      required: [skinLab, undertone]
+      properties:
+        skinLab:
+          $ref: "#/components/schemas/LabColor"
+        undertone:
+          type: string
+          enum: [warm, cool, neutral]
+        monkLevel:
+          type: integer
+          minimum: 1
+          maximum: 10
+        thOnly:
+          type: boolean
+          default: false
+        limit:
+          type: integer
+          default: 5
+          minimum: 1
+          maximum: 20
+
+    MatchProductsResponse:
+      type: object
+      required: [foundations]
+      properties:
+        foundations:
+          type: array
+          items:
+            type: object
+            required: [shade, deltaE, deltaEEff, matchPercent]
+            properties:
+              shade:
+                type: object
+                required: [id, brand, product, specific, hex, lab, undertone, monkLevel, availableInTH]
+                properties:
+                  id: { type: string }
+                  brand: { type: string }
+                  product: { type: string }
+                  name: { type: string }
+                  specific: { type: string }
+                  hex: { type: string }
+                  lab: { $ref: "#/components/schemas/LabColor" }
+                  undertone: { type: string, enum: [warm, cool, neutral] }
+                  monkLevel: { type: integer, minimum: 1, maximum: 10 }
+                  availableInTH: { type: boolean }
+                  url: { type: string }
+              deltaE:
+                type: number
+              deltaEEff:
+                type: number
+              matchPercent:
+                type: integer
+                minimum: 0
+                maximum: 100
