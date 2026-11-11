@@ -4,5 +4,6 @@ dist/
 .worktrees/
 data/raw/
 public/models/
+*.tsbuildinfo
 *.log
 .DS_Store
