@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import type { MonkLevel, QuizAnswer, SkinFeatureVector, QualityIssue } from '../lib/contracts';
-import { MONK_SCALE } from '../lib/color';
 import { useI18n } from '../lib/i18n';
 import { detectAndAnalyzeImageElement } from '../lib/mediapipe';
-import { UNDERTONE_QUIZ_QUESTIONS } from '../lib/scoring';
 import { saveSession } from '../lib/storage';
 import { revokeBlobUrl, stopMediaStream } from '../lib/cleanup';
+import { CameraCapture } from '../components/CameraCapture';
+import { MonkScalePicker } from '../components/MonkScalePicker';
+import { UndertoneQuiz } from '../components/UndertoneQuiz';
+import { QualityWarningBanner } from '../components/QualityWarningBanner';
 
 export function Analyze() {
   const { t } = useI18n();
@@ -138,14 +140,12 @@ export function Analyze() {
     saveSession({
       features: useManualMode ? null : features,
       quizAnswers,
-      manualMonkLevel: useManualMode ? manualMonk : undefined,
+      manualMonkLevel: manualMonk,
       overrideMode: useManualMode ? 'replace_all' : 'none',
       hasQualityWarning: qualityIssues.length > 0,
     });
     navigate('/result');
   };
-
-  const canProceed = useManualMode || features !== null;
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
@@ -195,60 +195,14 @@ export function Analyze() {
 
         {!useManualMode ? (
           <div className="space-y-4">
-            <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 space-y-1">
-              <div className="font-semibold">
-                {t('คำแนะนำก่อนถ่ายเพื่อให้สีผิวแม่นยำที่สุด:', 'Tips for accurate skin color measurement:')}
-              </div>
-              <ul className="list-disc pl-4 space-y-0.5">
-                <li>{t('ถอดแว่นตา เปิดผมหน้าม้าให้เห็นหน้าผาก และใช้หน้าสด', 'Remove glasses, pull back bangs, and use bare skin')}</li>
-                <li>{t('หันหน้าเข้าหาแสงธรรมชาติ (ริมหน้าต่าง) เลี่ยงไฟสีส้มจัดหรือไฟนีออนมืด', 'Face natural daylight; avoid strong yellow bulbs or dim rooms')}</li>
-              </ul>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              {!cameraActive ? (
-                <button
-                  type="button"
-                  onClick={startCamera}
-                  className="rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-stone-800"
-                >
-                  📷 {t('เปิดกล้องถ่ายภาพ', 'Open Camera')}
-                </button>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={captureFromVideo}
-                    className="rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-600"
-                  >
-                    ✨ {t('กดถ่ายและวิเคราะห์', 'Capture & Analyze')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={stopCamera}
-                    className="rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-medium text-stone-700"
-                  >
-                    {t('ปิดกล้อง', 'Cancel')}
-                  </button>
-                </>
-              )}
-
-              <label className="cursor-pointer rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50">
-                📁 {t('อัปโหลดรูปหน้าตรง', 'Upload Photo')}
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileUpload}
-                  className="hidden"
-                />
-              </label>
-            </div>
-
-            {cameraActive && (
-              <div className="overflow-hidden rounded-xl border border-stone-300 bg-black max-w-md">
-                <video ref={videoRef} className="w-full h-auto" playsInline muted />
-              </div>
-            )}
+            <CameraCapture
+              cameraActive={cameraActive}
+              videoRef={videoRef}
+              onStartCamera={startCamera}
+              onStopCamera={stopCamera}
+              onCapture={captureFromVideo}
+              onFileUpload={handleFileUpload}
+            />
 
             {previewUrl && !cameraActive && (
               <div className="flex flex-col sm:flex-row gap-4 items-start">
@@ -280,19 +234,7 @@ export function Analyze() {
               </div>
             )}
 
-            {qualityIssues.length > 0 && (
-              <div className="rounded-xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-900 space-y-1.5">
-                <div className="font-semibold">
-                  ⚠️ {t('คำเตือนสภาพแสงในรูป:', 'Lighting Quality Notice:')}
-                </div>
-                <p>
-                  {t(
-                    'ตรวจพบว่าแสงในภาพมืด/สว่างเกินไปหรือมีแสงสีเพี้ยนแรง ระบบได้จำกัดเพดานแก้สีไว้แล้ว แต่คุณสามารถถ่ายใหม่ในแสงธรรมชาติ หรือสลับไปเลือกเฉดผิวเองจาก Monk Scale ได้',
-                    'Strong lighting cast or extreme brightness detected. Gains were safely clamped, or you can switch to manual Monk selection.'
-                  )}
-                </p>
-              </div>
-            )}
+            <QualityWarningBanner issues={qualityIssues} />
 
             {imgError && (
               <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-900 space-y-2">
@@ -300,7 +242,7 @@ export function Analyze() {
                 <button
                   type="button"
                   onClick={() => setUseManualMode(true)}
-                  className="rounded-lg bg-rose-800 px-3 py-1.5 text-white font-medium"
+                  className="rounded-lg bg-rose-800 px-3 py-1.5 text-white font-medium hover:bg-rose-700 transition"
                 >
                   {t('สลับไปเลือกเฉดผิวเองจาก Monk Scale', 'Switch to Manual Monk Picker')}
                 </button>
@@ -308,37 +250,10 @@ export function Analyze() {
             )}
           </div>
         ) : (
-          <div className="space-y-3">
-            <p className="text-xs text-stone-600">
-              {t(
-                'เลือกเฉดสีผิวจากมาตรฐาน Monk Skin Tone (1–10) ที่ใกล้เคียงกับสีผิวบริเวณกรามหรือแก้มของคุณมากที่สุด:',
-                'Select the Monk Skin Tone swatch (1–10) closest to your jawline/cheek skin:'
-              )}
-            </p>
-            <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
-              {MONK_SCALE.map((m) => {
-                const selected = manualMonk === m.level;
-                return (
-                  <button
-                    key={m.level}
-                    type="button"
-                    onClick={() => setManualMonk(m.level)}
-                    className={`rounded-xl p-2 border text-center transition ${
-                      selected
-                        ? 'border-stone-900 ring-2 ring-stone-900 bg-stone-100'
-                        : 'border-stone-200 bg-white hover:border-stone-400'
-                    }`}
-                  >
-                    <div
-                      className="h-10 w-full rounded-lg border border-black/10"
-                      style={{ backgroundColor: m.hex }}
-                    />
-                    <div className="mt-1 text-xs font-bold">MST {m.level}</div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <MonkScalePicker
+            selectedLevel={manualMonk}
+            onSelect={(lvl) => setManualMonk(lvl)}
+          />
         )}
       </section>
 
@@ -356,44 +271,20 @@ export function Analyze() {
           </p>
         </div>
 
-        <div className="space-y-5">
-          {UNDERTONE_QUIZ_QUESTIONS.map((q, qIdx) => (
-            <div key={q.id} className="space-y-2">
-              <div className="text-sm font-medium text-stone-900">
-                {t(q.titleTh, q.titleEn)}
-              </div>
-              <div className="grid sm:grid-cols-3 gap-2">
-                {q.options.map((opt) => {
-                  const active = quizAnswers[qIdx] === opt.value;
-                  return (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() => updateQuizAnswer(qIdx, opt.value)}
-                      className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition ${
-                        active
-                          ? 'border-stone-900 bg-stone-900 text-white'
-                          : 'border-stone-200 bg-stone-50 text-stone-800 hover:bg-stone-100'
-                      }`}
-                    >
-                      {t(opt.labelTh, opt.labelEn)}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
+        <UndertoneQuiz
+          answers={quizAnswers}
+          onChange={updateQuizAnswer}
+        />
       </section>
 
-      <div className="flex justify-end">
+      {/* Submit Action */}
+      <div className="flex justify-end pt-2">
         <button
           type="button"
-          disabled={!canProceed}
           onClick={handleSubmit}
-          className="rounded-xl bg-stone-900 px-7 py-3.5 text-sm font-semibold text-white shadow disabled:opacity-40 hover:bg-stone-800 transition"
+          className="rounded-2xl bg-stone-900 px-8 py-3.5 text-sm font-bold text-white shadow-md hover:bg-stone-800 transition"
         >
-          {t('ดูผลลัพธ์และเครื่องสำอางที่เหมาะกับคุณ →', 'View Results & Recommendations →')}
+          {t('ดูผลลัพธ์และคำแนะนำเครื่องสำอาง →', 'View Skin Match & Recommendations →')}
         </button>
       </div>
     </div>

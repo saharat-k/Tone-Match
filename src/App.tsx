@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { createHashRouter, Link, Outlet, RouterProvider } from 'react-router';
 import { I18nProvider, useI18n } from './lib/i18n';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 const Home = lazy(() => import('./pages/Home').then((m) => ({ default: m.Home })));
 const Analyze = lazy(() => import('./pages/Analyze').then((m) => ({ default: m.Analyze })));
@@ -50,9 +51,11 @@ function Layout() {
       </header>
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
-        <Suspense fallback={<PageFallback />}>
-          <Outlet />
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
       </main>
 
       <footer className="border-t border-stone-200 bg-white py-5 text-center text-xs text-stone-500">
