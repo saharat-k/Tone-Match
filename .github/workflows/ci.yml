@@ -1,0 +1,34 @@
+name: ToneMatch CI
+
+on:
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Lint, Test & Build Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Download Pre-trained Models & Build Shades
+        run: |
+          npx tsx scripts/download-model.ts
+          npx tsx scripts/build-shades.ts
+
+      - name: Run Unit Tests
+        run: npm test
+
+      - name: Typecheck & Production Build
+        run: npm run build
