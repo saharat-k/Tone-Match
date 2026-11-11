@@ -1,0 +1,9 @@
+node_modules
+dist
+public/models
+public/data/shades.json
+data/raw
+docs/superpowers
+.superpowers
+tsconfig.tsbuildinfo
+package-lock.json
