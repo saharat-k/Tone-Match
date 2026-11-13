@@ -21,64 +21,97 @@ export function CameraCapture({
   const { t } = useI18n();
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 space-y-1">
-        <div className="font-semibold">
-          {t('คำแนะนำก่อนถ่ายเพื่อให้สีผิวแม่นยำที่สุด:', 'Tips for accurate skin color measurement:')}
+    <div className="space-y-5">
+      {/* Friendly Studio Lighting Guide */}
+      <div className="rounded-2xl glass-card border border-rose-quartz-200/70 p-4 text-xs text-obsidian-800 space-y-2">
+        <div className="flex items-center gap-2 font-bold text-sm text-rose-quartz-600">
+          <span>💡</span>
+          <span>
+            {t(
+              'เคล็ดลับเพื่อการวัดสีผิวที่แม่นยำระดับสตูดิโอ:',
+              'Studio lighting recommendations for optimal accuracy:'
+            )}
+          </span>
         </div>
-        <ul className="list-disc pl-4 space-y-0.5">
-          <li>
-            {t(
-              'ถอดแว่นตา เปิดผมหน้าม้าให้เห็นหน้าผาก และใช้หน้าสด',
-              'Remove glasses, pull back bangs, and use bare skin'
-            )}
+        <ul className="grid sm:grid-cols-2 gap-2 pl-1 text-[12px] text-obsidian-700">
+          <li className="flex items-start gap-2">
+            <span className="text-sage-600 font-bold">✓</span>
+            <span>
+              {t(
+                'หันหน้าเข้าหาแสงธรรมชาติ (ริมหน้าต่าง) เลี่ยงแสงไฟนีออนหรือหลอดไฟสีส้มจัด',
+                'Face natural daylight; avoid strong tungsten yellow bulbs.'
+              )}
+            </span>
           </li>
-          <li>
-            {t(
-              'หันหน้าเข้าหาแสงธรรมชาติ (ริมหน้าต่าง) เลี่ยงไฟสีส้มจัดหรือไฟนีออนมืด',
-              'Face natural daylight; avoid strong yellow bulbs or dim rooms'
-            )}
+          <li className="flex items-start gap-2">
+            <span className="text-sage-600 font-bold">✓</span>
+            <span>
+              {t(
+                'ถอดแว่นตา เปิดผมหน้าม้าให้เห็นหน้าผาก และใช้หน้าสดปราศจากแป้ง/รองพื้น',
+                'Remove glasses, tuck bangs back, and use bare unpowdered skin.'
+              )}
+            </span>
           </li>
         </ul>
       </div>
 
-      <div className="flex flex-wrap gap-3">
+      {/* Camera Actions Bar */}
+      <div className="flex flex-wrap items-center gap-3">
         {!cameraActive ? (
           <button
             type="button"
             onClick={onStartCamera}
-            className="rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-stone-800 transition"
+            className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-rose-quartz-600 transition-all duration-200 active:scale-98 cursor-pointer"
           >
-            📷 {t('เปิดกล้องถ่ายภาพ', 'Open Camera')}
+            <span>📷</span>
+            <span>{t('เปิดกล้องถ่ายภาพใบหน้า', 'Open Face Camera')}</span>
           </button>
         ) : (
-          <>
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={onCapture}
-              className="rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-600 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-rose-quartz-600 transition-all duration-200 active:scale-98 cursor-pointer"
             >
-              ✨ {t('กดถ่ายและวิเคราะห์', 'Capture & Analyze')}
+              <span>✨</span>
+              <span>{t('กดถ่ายและวิเคราะห์ทันที', 'Capture & Analyze Now')}</span>
             </button>
             <button
               type="button"
               onClick={onStopCamera}
-              className="rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-50 transition"
+              className="rounded-full border border-pearl-300 bg-white px-5 py-3 text-sm font-medium text-obsidian-700 hover:bg-pearl-100 hover:text-obsidian-900 transition-all duration-200 active:scale-98 cursor-pointer"
             >
-              {t('ปิดกล้อง', 'Cancel')}
+              {t('ปิดกล้อง', 'Close Camera')}
             </button>
-          </>
+          </div>
         )}
 
-        <label className="cursor-pointer rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50 transition">
-          📁 {t('อัปโหลดรูปหน้าตรง', 'Upload Photo')}
+        <label className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-pearl-200 bg-white/90 px-5 py-3 text-sm font-medium text-obsidian-800 shadow-xs hover:bg-white hover:border-rose-quartz-300 transition-all duration-200 active:scale-98">
+          <span>📁</span>
+          <span>{t('หรือ อัปโหลดรูปหน้าตรง', 'Or Upload Portrait Photo')}</span>
           <input type="file" accept="image/*" onChange={onFileUpload} className="hidden" />
         </label>
       </div>
 
+      {/* Live Viewfinder with Oval Face Guide */}
       {cameraActive && (
-        <div className="overflow-hidden rounded-xl border border-stone-300 bg-black max-w-md">
-          <video ref={videoRef} className="w-full h-auto" playsInline muted />
+        <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border-2 border-rose-quartz-400 bg-obsidian-900 shadow-studio">
+          <video
+            ref={videoRef}
+            autoPlay
+            playsInline
+            muted
+            className="h-72 w-full object-cover -scale-x-100"
+          />
+
+          {/* Luxury Oval Guide for Face Positioning */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
+            <div className="relative h-56 w-44 rounded-[50%] border-2 border-dashed border-white/80 shadow-[0_0_20px_rgba(255,255,255,0.25)] flex items-center justify-center">
+              <span className="rounded-full bg-black/60 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+                {t('วางใบหน้าให้อยู่ในกรอบ', 'Align Face Here')}
+              </span>
+            </div>
+          </div>
         </div>
       )}
     </div>

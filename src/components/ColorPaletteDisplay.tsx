@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { MakeupPalette, ColorSwatch, Undertone } from '../lib/contracts';
 import { useI18n } from '../lib/i18n';
 
@@ -8,88 +9,124 @@ interface Props {
 
 export function ColorPaletteDisplay({ undertone, palette }: Props) {
   const { t } = useI18n();
+  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState<'all' | 'lip' | 'blush' | 'eyeshadow'>(
+    'all'
+  );
+
+  const copyToClipboard = (hex: string) => {
+    navigator.clipboard?.writeText(hex).then(() => {
+      setCopiedHex(hex);
+      setTimeout(() => setCopiedHex(null), 1800);
+    });
+  };
 
   const categories = [
-    { key: 'lip' as const, titleTh: '💄 ลิปสติก (Lipstick)', titleEn: '💄 Lipstick' },
-    { key: 'blush' as const, titleTh: '🌸 บลัชออน (Blush)', titleEn: '🌸 Blush' },
-    { key: 'eyeshadow' as const, titleTh: '✨ อายแชโดว์ (Eyeshadow)', titleEn: '✨ Eyeshadow' },
+    { key: 'lip' as const, titleTh: '💄 ลิปสติก', titleEn: '💄 Lipstick', tag: 'Lip Shades' },
+    { key: 'blush' as const, titleTh: '🌸 บลัชออน', titleEn: '🌸 Blush', tag: 'Cheek Colors' },
+    {
+      key: 'eyeshadow' as const,
+      titleTh: '✨ อายแชโดว์',
+      titleEn: '✨ Eyeshadow',
+      tag: 'Eye Palettes',
+    },
   ];
 
+  const visibleCategories =
+    activeCategory === 'all' ? categories : categories.filter((c) => c.key === activeCategory);
+
   return (
-    <section className="rounded-3xl border border-stone-200 bg-white p-6 md:p-8 shadow-xs space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-stone-900">
-          {t(
-            'พาเลทสีลิปสติก บลัชออน และอายแชโดว์ที่เหมาะกับคุณ',
-            'Recommended Lip, Blush & Eyeshadow Palettes'
-          )}
-        </h2>
-        <p className="text-xs text-stone-500">
-          {t(
-            `ออกแบบตามทฤษฎีสีสำหรับอันเดอร์โทน ${undertone.toUpperCase()} และความลึกสีผิวระดับ ${palette.depthGroup.toUpperCase()}`,
-            `Tailored for ${undertone.toUpperCase()} undertone and ${palette.depthGroup.toUpperCase()} skin depth.`
-          )}
-        </p>
+    <section className="rounded-3xl glass-card p-6 sm:p-8 shadow-studio space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-pearl-200">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="h-3 w-3 rounded-full bg-rose-quartz-500" />
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-obsidian-900">
+              {t('ตลับสีเครื่องสำอางที่เข้ากับคุณ', 'Curated Cosmetic Compact Pans')}
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-obsidian-500 mt-1">
+            {t(
+              `จับคู่เฉดตามทฤษฎีสีส่วนบุคคลสำหรับอันเดอร์โทน ${undertone.toUpperCase()} และระดับความสว่าง ${palette.depthGroup.toUpperCase()}`,
+              `Tailored color harmony for ${undertone.toUpperCase()} undertone and ${palette.depthGroup.toUpperCase()} skin depth.`
+            )}
+          </p>
+        </div>
+
+        {/* Category Filter Pills */}
+        <div className="flex rounded-full border border-pearl-200 bg-white/80 p-1 text-xs font-semibold self-start sm:self-auto shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setActiveCategory('all')}
+            className={`rounded-full px-3 py-1 transition cursor-pointer ${
+              activeCategory === 'all'
+                ? 'bg-rose-quartz-500 text-white shadow-xs'
+                : 'text-obsidian-700 hover:text-obsidian-900'
+            }`}
+          >
+            {t('ทั้งหมด', 'All')}
+          </button>
+          {categories.map((c) => (
+            <button
+              key={c.key}
+              type="button"
+              onClick={() => setActiveCategory(c.key)}
+              className={`rounded-full px-3 py-1 transition cursor-pointer ${
+                activeCategory === c.key
+                  ? 'bg-rose-quartz-500 text-white shadow-xs'
+                  : 'text-obsidian-700 hover:text-obsidian-900'
+              }`}
+            >
+              {t(c.titleTh, c.titleEn)}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {categories.map((cat) => {
-        const group = palette[cat.key];
-        return (
-          <div
-            key={cat.key}
-            className="space-y-3 border-t border-stone-100 pt-4 first:border-t-0 first:pt-0"
-          >
-            <h3 className="text-sm font-bold text-stone-900">{t(cat.titleTh, cat.titleEn)}</h3>
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="md:col-span-2 space-y-2">
-                <div className="text-xs font-semibold text-emerald-800">
-                  ✓ {t('สีที่แนะนำ (ขับผิวให้สว่างผ่อง)', 'Recommended Shades')}
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {group.recommended.map((sw: ColorSwatch) => (
-                    <div
-                      key={sw.hex}
-                      className="rounded-xl border border-stone-200 p-2.5 bg-white space-y-1.5"
-                    >
-                      <div
-                        className="h-10 w-full rounded-lg border border-black/10"
-                        style={{ backgroundColor: sw.hex }}
-                      />
-                      <div className="text-xs font-medium text-stone-800 leading-tight">
-                        {t(sw.nameTh, sw.nameEn)}
-                      </div>
-                      <div className="text-[10px] font-mono text-stone-400">{sw.hex}</div>
-                    </div>
-                  ))}
-                </div>
+      <div className="space-y-8">
+        {visibleCategories.map((cat) => {
+          const group = palette[cat.key];
+          return (
+            <div key={cat.key} className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-base font-bold text-obsidian-900 flex items-center gap-2">
+                  <span>{t(cat.titleTh, cat.titleEn)}</span>
+                  <span className="text-xs font-normal text-obsidian-400 font-mono">({cat.tag})</span>
+                </h3>
+                <span className="text-[11px] text-obsidian-500">
+                  {t('แตะที่สีเพื่อคัดลอก Hex', 'Tap swatch to copy hex')}
+                </span>
               </div>
 
-              <div className="space-y-2">
-                <div className="text-xs font-semibold text-rose-800">
-                  ✕ {t('สีที่ควรเลี่ยง (อาจทำให้หน้าหมอง/ลอย)', 'Shades to Avoid')}
-                </div>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {group.avoid.map((sw: ColorSwatch) => (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                {group.map((item: ColorSwatch) => (
+                  <button
+                    key={item.hex}
+                    type="button"
+                    onClick={() => copyToClipboard(item.hex)}
+                    className="group relative rounded-2xl border border-pearl-200 bg-white/90 p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-quartz-300 hover:shadow-studio cursor-pointer"
+                  >
                     <div
-                      key={sw.hex}
-                      className="rounded-xl border border-rose-100 bg-rose-50/40 p-2.5 space-y-1.5"
-                    >
-                      <div
-                        className="h-10 w-full rounded-lg border border-black/10"
-                        style={{ backgroundColor: sw.hex }}
-                      />
-                      <div className="text-xs font-medium text-stone-700 leading-tight">
-                        {t(sw.nameTh, sw.nameEn)}
-                      </div>
-                      <div className="text-[10px] font-mono text-stone-400">{sw.hex}</div>
+                      className="h-16 w-full rounded-xl border border-black/10 shadow-xs transition-transform duration-200 group-hover:scale-98"
+                      style={{ backgroundColor: item.hex }}
+                    />
+                    <div className="mt-2 text-xs font-bold text-obsidian-900 truncate">
+                      {item.name}
                     </div>
-                  ))}
-                </div>
+                    <div className="text-[10px] text-obsidian-400 font-mono">{item.hex}</div>
+
+                    {copiedHex === item.hex && (
+                      <span className="absolute top-2 right-2 rounded-full bg-black/80 px-2 py-0.5 text-[9px] font-bold text-white shadow-md">
+                        {t('คัดลอกแล้ว!', 'Copied!')}
+                      </span>
+                    )}
+                  </button>
+                ))}
               </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </section>
   );
 }

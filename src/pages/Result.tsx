@@ -15,6 +15,9 @@ import { clearSession, loadSession, saveSession } from '../lib/storage';
 import { FoundationMatchesList } from '../components/FoundationMatchesList';
 import { ColorPaletteDisplay } from '../components/ColorPaletteDisplay';
 import { OverrideMonkModal } from '../components/OverrideMonkModal';
+import { LiquidEther } from '../components/LiquidEther';
+import { CompareSlider } from '../components/CompareSlider';
+import { getUndertoneFluidPalette } from '../lib/fluid';
 
 export function Result() {
   const { t } = useI18n();
@@ -24,10 +27,13 @@ export function Result() {
   const [analysis, setAnalysis] = useState<AnalysisOutput | null>(null);
   const [analysisError, setAnalysisError] = useState<string | null>(null);
   const [matches, setMatches] = useState<FoundationMatch[]>([]);
+  const [selectedMatch, setSelectedMatch] = useState<FoundationMatch | null>(null);
   const [thOnly, setThOnly] = useState(false);
   const [showOverrideModal, setShowOverrideModal] = useState(false);
   const [selectedMonk, setSelectedMonk] = useState<MonkLevel>(4);
   const [selectedOverrideMode, setSelectedOverrideMode] = useState<OverrideMode>('lightness_only');
+  const [copyFeedback, setCopyFeedback] = useState(false);
+  const [enableFluid, setEnableFluid] = useState(true);
 
   useEffect(() => {
     if (!session) return;
@@ -60,7 +66,11 @@ export function Result() {
         limit: 5,
       })
       .then((list) => {
-        if (!cancelled) setMatches(list);
+        if (cancelled) return;
+        setMatches(list);
+        if (list.length > 0 && !selectedMatch) {
+          setSelectedMatch(list[0]);
+        }
       })
       .catch(() => {
         if (!cancelled) setMatches([]);
@@ -68,40 +78,44 @@ export function Result() {
     return () => {
       cancelled = true;
     };
-  }, [analysis, thOnly]);
+  }, [analysis, thOnly, selectedMatch]);
 
   if (!session) {
     return (
-      <div className="max-w-xl mx-auto rounded-2xl border border-stone-200 bg-white p-8 text-center space-y-4">
-        <h1 className="text-xl font-bold text-stone-900">
-          {t('ยังไม่มีข้อมูลการวิเคราะห์ในเซสชันนี้', 'No Analysis Found in Current Session')}
+      <div className="max-w-xl mx-auto rounded-3xl glass-card p-8 sm:p-10 text-center space-y-4 shadow-studio">
+        <div className="text-3xl">🌸</div>
+        <h1 className="font-display text-xl font-bold text-obsidian-900">
+          {t('ยังไม่พบข้อมูลการวิเคราะห์ในเซสชันนี้', 'No Analysis Record Found in Current Session')}
         </h1>
-        <p className="text-sm text-stone-600">
+        <p className="text-xs sm:text-sm text-obsidian-500">
           {t(
-            'กรุณาเริ่มถ่ายภาพหรือทำแบบสอบถามเพื่อดูผลลัพธ์',
-            'Please take a photo or complete the undertone quiz first.'
+            'กรุณาเริ่มการวิเคราะห์ด้วยการถ่ายภาพหรือทำแบบสอบถามเพื่อดูผลลัพธ์สีผิวของคุณ',
+            'Please start by uploading a face photo or completing the undertone quiz.'
           )}
         </p>
-        <Link
-          to="/analyze"
-          className="inline-block rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white"
-        >
-          {t('ไปหน้าวิเคราะห์สีผิว', 'Go to Analysis')}
-        </Link>
+        <div className="pt-2">
+          <Link
+            to="/analyze"
+            className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-7 py-3 text-sm font-semibold text-white shadow-xs hover:bg-rose-quartz-600 transition"
+          >
+            <span>✨</span>
+            <span>{t('ไปห้องวิเคราะห์สีผิว', 'Go to Shade Studio')}</span>
+          </Link>
+        </div>
       </div>
     );
   }
 
   if (analysisError) {
     return (
-      <div className="max-w-xl mx-auto rounded-2xl border border-rose-200 bg-rose-50 p-8 text-center space-y-4">
-        <h1 className="text-xl font-bold text-rose-900">
+      <div className="max-w-xl mx-auto rounded-3xl border border-rose-quartz-300 bg-rose-quartz-50/80 p-8 text-center space-y-4 shadow-studio">
+        <h1 className="font-display text-xl font-bold text-rose-quartz-800">
           {t('เกิดข้อผิดพลาดในการประมวลผล', 'Analysis Processing Error')}
         </h1>
-        <p className="text-xs text-rose-700">{analysisError}</p>
+        <p className="text-xs text-rose-quartz-600">{analysisError}</p>
         <Link
           to="/analyze"
-          className="inline-block rounded-xl bg-rose-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-rose-800 transition"
+          className="inline-block rounded-full bg-rose-quartz-500 px-6 py-2.5 text-xs font-semibold text-white hover:bg-rose-quartz-600 transition"
         >
           {t('ลองใหม่อีกครั้ง', 'Try Again')}
         </Link>
@@ -111,31 +125,32 @@ export function Result() {
 
   if (!analysis) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-amber-600 border-t-transparent" />
+      <div className="flex min-h-[45vh] flex-col items-center justify-center gap-3">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-rose-quartz-500 border-t-transparent" />
+        <span className="text-xs font-medium text-obsidian-500">
+          {t('กำลังคำนวณ CIELAB และจับคู่รองพื้น...', 'Computing CIELAB & Matching Foundation Shades...')}
+        </span>
       </div>
     );
   }
 
-  const monkSwatch = MONK_SCALE.find((m) => m.level === analysis.monkLevel) ?? MONK_SCALE[4];
+  const monkSwatch = MONK_SCALE.find((m) => m.level === analysis.monkLevel) ?? MONK_SCALE[3];
   const palette = getPaletteForProfile(analysis.undertone, analysis.monkLevel);
+  const fluidPalette = getUndertoneFluidPalette(analysis.undertone, analysis.monkLevel);
 
   const undertoneLabel =
     analysis.undertone === 'warm'
-      ? t('Warm (โทนอุ่น / เหลืองทอง)', 'Warm (Golden / Yellow / Peach)')
+      ? t('Warm Tone (โทนอุ่น / ผิวสองสี / โทนทอง)', 'Warm Tone (Golden / Yellow / Peach)')
       : analysis.undertone === 'cool'
-        ? t('Cool (โทนเย็น / ชมพู)', 'Cool (Rosy / Pink / Red)')
-        : t('Neutral (โทนกลางสมดุล)', 'Neutral (Balanced)');
+        ? t('Cool Tone (โทนเย็น / โรส / ชมพู)', 'Cool Tone (Rosy / Pink / Red)')
+        : t('Neutral Tone (โทนธรรมชาติ / สมดุล)', 'Neutral Tone (Balanced)');
 
   const confidenceLabel =
     analysis.confidence === 'high'
-      ? t('สูง (ภาพและแบบสอบถามสอดคล้องกัน)', 'High (Image & Quiz agree)')
+      ? t('สูง (ภาพถ่ายและแบบสอบถามสอดคล้องกัน)', 'High (Image & Quiz agree)')
       : analysis.confidence === 'medium'
         ? t('ปานกลาง', 'Medium')
-        : t(
-            'ต่ำ (สัญญาณภาพและแบบสอบถามชี้คนละทาง หรือแสงไม่สม่ำเสมอ)',
-            'Low (Image & Quiz conflict or lighting cast)'
-          );
+        : t('ต่ำ (สัญญาณภาพและแบบสอบถามชี้คนละทาง หรือแสงมีแสงเพี้ยน)', 'Low (Image & Quiz diverge)');
 
   const applyManualOverride = () => {
     const updated: AnalyzeSkinRequest = {
@@ -148,39 +163,109 @@ export function Result() {
     setShowOverrideModal(false);
   };
 
+  const handleCopySummary = () => {
+    const topMatch = selectedMatch ?? matches[0];
+    const summaryText = `ToneMatch Personal Beauty Passport:
+Skin Depth: Monk Scale MST ${analysis.monkLevel} (${monkSwatch.hex})
+Undertone: ${analysis.undertone.toUpperCase()}
+ITA°: ${analysis.itaAngle}°
+CIELAB: L*=${analysis.skinLab.L}, a*=${analysis.skinLab.a}, b*=${analysis.skinLab.b}
+Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${topMatch.shade.name}) - ${topMatch.matchPercentage}% match` : 'N/A'}`;
+
+    navigator.clipboard?.writeText(summaryText).then(() => {
+      setCopyFeedback(true);
+      setTimeout(() => setCopyFeedback(false), 2000);
+    });
+  };
+
+  const currentFoundationHex =
+    selectedMatch?.shade.hex ?? matches[0]?.shade.hex ?? '#eadaba';
+
   return (
-    <div className="space-y-8">
-      {/* Summary Header Card */}
-      <section className="rounded-3xl border border-stone-200 bg-white p-6 md:p-8 shadow-xs space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div
-              className="h-16 w-16 rounded-2xl border border-black/15 shadow-inner shrink-0"
-              style={{ backgroundColor: monkSwatch.hex }}
+    <div className="space-y-10">
+      {/* Personal Color Passport Header Card with Undertone Fluid Simulation */}
+      <section className="relative overflow-hidden rounded-3xl glass-card border border-white/80 p-6 sm:p-10 shadow-glass-float space-y-6">
+        {/* Dynamic Undertone Fluid Canvas */}
+        {enableFluid && (
+          <div className="pointer-events-none absolute inset-0 opacity-35 mix-blend-multiply overflow-hidden rounded-3xl transition-opacity duration-700">
+            <LiquidEther
+              colors={fluidPalette}
+              mouseForce={20}
+              cursorSize={110}
+              resolution={0.42}
+              autoDemo={true}
+              autoSpeed={0.3}
             />
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                {t('ผลการวิเคราะห์สีผิวของคุณ', 'Your Skin Tone Profile')}
+          </div>
+        )}
+
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-pearl-200">
+          <div className="flex items-start sm:items-center gap-5">
+            {/* Skin Swatch Disc */}
+            <div className="relative shrink-0">
+              <div
+                className="h-20 w-20 sm:h-24 sm:w-24 rounded-3xl border-2 border-white shadow-studio flex items-center justify-center transition-transform hover:scale-105"
+                style={{ backgroundColor: monkSwatch.hex }}
+              />
+              <span className="absolute -bottom-1.5 -right-1.5 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-obsidian-900 shadow-2xs border border-pearl-200">
+                MST {analysis.monkLevel}
+              </span>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-rose-quartz-100 px-3 py-0.5 text-[11px] font-bold text-rose-quartz-800 tracking-wider uppercase border border-rose-quartz-200">
+                  🌸 Personal Beauty Passport
+                </span>
+                <span className="text-[11px] text-obsidian-400 font-mono">{monkSwatch.hex}</span>
+
+                <button
+                  type="button"
+                  onClick={() => setEnableFluid(!enableFluid)}
+                  className="rounded-full border border-pearl-200 bg-white/80 px-2.5 py-0.5 text-[10px] font-semibold text-obsidian-700 hover:text-obsidian-900 transition cursor-pointer"
+                  title="Toggle Fluid Background"
+                >
+                  {enableFluid ? '✨ Fluid ON' : '○ Fluid OFF'}
+                </button>
               </div>
-              <h1 className="text-2xl md:text-3xl font-bold text-stone-900">
-                Monk {analysis.monkLevel} · {undertoneLabel}
+
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-obsidian-900">
+                {undertoneLabel}
               </h1>
-              <div className="text-xs text-stone-600 mt-1">
-                {t('ความมั่นใจ:', 'Confidence:')}{' '}
-                <span className="font-semibold">{confidenceLabel}</span> · ITA° ={' '}
-                {analysis.itaAngle}° · Model:{' '}
-                <code className="text-[11px]">{analysis.modelId}</code>
+
+              <div className="flex flex-wrap items-center gap-3 text-xs text-obsidian-700">
+                <span>
+                  {t('ระดับความสว่าง:', 'Depth:')}{' '}
+                  <strong className="text-obsidian-900">Monk Scale #{analysis.monkLevel}</strong>
+                </span>
+                <span>•</span>
+                <span>
+                  {t('ความมั่นใจ:', 'Confidence:')}{' '}
+                  <span className="font-semibold text-sage-600">{confidenceLabel}</span>
+                </span>
+                <span>•</span>
+                <span className="font-mono text-[11px] text-obsidian-400">
+                  ITA° = {analysis.itaAngle}°
+                </span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-2.5 self-start md:self-center">
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className="rounded-full border border-pearl-200 bg-white/90 px-4 py-2 text-xs font-semibold text-obsidian-900 shadow-2xs hover:bg-rose-quartz-50 transition cursor-pointer active:scale-95"
+            >
+              {copyFeedback ? '✓ Copied! ✨' : '📋 ' + t('คัดลอกสรุปผล', 'Copy Summary')}
+            </button>
             <button
               type="button"
               onClick={() => setShowOverrideModal(!showOverrideModal)}
-              className="rounded-xl border border-stone-300 bg-stone-50 px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-100 transition"
+              className="rounded-full border border-pearl-200 bg-white/90 px-4 py-2 text-xs font-semibold text-obsidian-700 hover:text-obsidian-900 hover:bg-pearl-100 transition cursor-pointer active:scale-95"
             >
-              ⚙️ {t('สีผิวไม่ตรง? ปรับเฉดเอง', 'Not right? Adjust Shade')}
+              ⚙️ {t('ปรับเฉดสีผิวเอง', 'Adjust Shade')}
             </button>
             <button
               type="button"
@@ -188,20 +273,54 @@ export function Result() {
                 clearSession();
                 navigate('/analyze');
               }}
-              className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-medium text-stone-600 hover:bg-stone-100 transition"
+              className="rounded-full border border-pearl-200 px-3.5 py-2 text-xs font-medium text-obsidian-500 hover:bg-pearl-100 transition cursor-pointer"
             >
               {t('เริ่มใหม่', 'Start Over')}
             </button>
           </div>
         </div>
 
+        {/* Embedded Live Drag-to-Compare Section */}
+        <div className="relative z-10 space-y-3 pt-2">
+          <div className="flex items-center justify-between text-xs text-obsidian-700">
+            <span className="font-semibold flex items-center gap-2">
+              <span>🔍</span>
+              <span>
+                {t('เปรียบเทียบเฉดสีจริงกับรองพื้นที่เลือก (Drag to Compare):', 'Compare Skin with Foundation:')}
+              </span>
+            </span>
+            <span className="font-mono text-obsidian-500">
+              {selectedMatch?.shade.brand} {selectedMatch?.shade.name}
+            </span>
+          </div>
+
+          <CompareSlider
+            leftColor={monkSwatch.hex}
+            rightColor={currentFoundationHex}
+            leftLabel={`Skin MST ${analysis.monkLevel}`}
+            rightLabel={selectedMatch?.shade.name || 'Foundation'}
+            className="h-44 sm:h-52"
+          />
+        </div>
+
+        {/* Quality Conflict Notice if any */}
         {analysis.hasConflict && (
-          <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950">
-            ⚠️{' '}
-            {t(
-              `สัญญาณจากภาพถ่าย (${analysis.sImg}) และแบบสอบถาม (${analysis.sQuiz}) ชี้ไปคนละฝั่ง ระบบคำนวณคะแนนถ่วงน้ำหนักรวมได้ ${analysis.sTotal} แต่ลดระดับความมั่นใจเป็น "ต่ำ" แนะนำให้ลองถ่ายใหม่ในแสงธรรมชาติหรือปรับโหมดด้านล่าง`,
-              `Image score (${analysis.sImg}) and quiz score (${analysis.sQuiz}) point in opposite directions. Weighted total is ${analysis.sTotal} with Low confidence.`
-            )}
+          <div className="relative z-10 rounded-2xl bg-rose-quartz-50 border border-rose-quartz-200 p-4 text-xs text-rose-quartz-800 space-y-1">
+            <div className="font-bold flex items-center gap-1.5">
+              <span>⚠️</span>
+              <span>
+                {t(
+                  'ข้อสังเกต: สัญญาณจากภาพถ่ายและแบบสอบถามชี้ไปคนละฝั่ง',
+                  'Notice: Image colorimetry and quiz answers diverge'
+                )}
+              </span>
+            </div>
+            <p className="leading-relaxed">
+              {t(
+                `ระบบได้ถ่วงน้ำหนักรวมได้คะแนนรวม ${analysis.sTotal} แต่ปรับระดับความมั่นใจเป็น "ต่ำ" เพื่อความแม่นยำ แนะนำให้ลองปรับเฉดผิวด้วยตนเองที่ปุ่มด้านบน`,
+                `Combined score is ${analysis.sTotal}. You can fine-tune your Monk level anytime via the Adjust Shade button.`
+              )}
+            </p>
           </div>
         )}
 
@@ -217,19 +336,34 @@ export function Result() {
         />
       </section>
 
-      {/* Foundation Recommendations Component */}
-      <FoundationMatchesList matches={matches} thOnly={thOnly} onToggleThOnly={setThOnly} />
+      {/* Foundation Recommendations Section */}
+      <FoundationMatchesList
+        matches={matches}
+        thOnly={thOnly}
+        onToggleThOnly={setThOnly}
+        selectedShadeId={selectedMatch?.shade.id}
+        onSelectShade={(m) => setSelectedMatch(m)}
+      />
 
-      {/* Makeup Color Palettes Component */}
+      {/* Curated Makeup Compact Pan Section */}
       <ColorPaletteDisplay undertone={analysis.undertone} palette={palette} />
 
-      <p className="text-center text-xs text-stone-500">
-        ⓘ{' '}
-        {t(
-          'หมายเหตุ: ค่าสีรองพื้นมาจากภาพตัวอย่างสีของแบรนด์ และกล้องแต่ละรุ่นอาจให้สีต่างกัน แนะนำให้ใช้เป็นแนวทางเบื้องต้นก่อนลองที่เคาน์เตอร์',
-          'Note: Foundation hex values are derived from digital brand swatches and camera lighting varies. Use as a starting guide.'
-        )}
-      </p>
+      {/* Advisory Note */}
+      <div className="rounded-2xl border border-pearl-200 bg-white/70 backdrop-blur-md p-4 text-center text-xs text-obsidian-500 max-w-2xl mx-auto space-y-1">
+        <div>
+          ⓘ{' '}
+          {t(
+            'หมายเหตุทางวิทยาศาสตร์สี: ค่าสีของรองพื้นมาจากสวอตช์ดิจิทัลอย่างเป็นทางการของแบรนด์ และการแสดงผลหน้าจอหรือแสงของกล้องอาจทำให้เฉดสีคลาดเคลื่อนเล็กน้อย',
+            'Color science note: Foundation swatches represent official digital shade data. Real-life lighting and oxidation may slightly alter appearance.'
+          )}
+        </div>
+        <div className="text-[11px] text-obsidian-400">
+          {t(
+            'แนะนำให้ใช้ผลลัพธ์นี้เป็นแนวทางก่อนไปทดสอบจริงที่เคาน์เตอร์แบรนด์',
+            'Use as a guided reference before testing at beauty counters.'
+          )}
+        </div>
+      </div>
     </div>
   );
 }
