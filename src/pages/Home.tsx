@@ -17,10 +17,10 @@ export function Home() {
   return (
     <div className="space-y-16 sm:space-y-24">
       {/* Immersive Living Hero Section */}
-      <section className="relative overflow-hidden rounded-[2.5rem] border border-white/80 bg-gradient-to-b from-pearl-50/80 via-white/85 to-rose-quartz-50/50 p-6 sm:p-12 md:p-16 shadow-studio">
+      <section className="relative overflow-hidden rounded-[2.5rem] border border-white/90 bg-gradient-to-br from-rose-quartz-50 via-pearl-50 to-sage-50/60 p-6 sm:p-12 md:p-16 shadow-studio">
         {/* Dynamic WebGL Fluid Living Canvas Layer */}
         {enableFluid && (
-          <div className="pointer-events-none absolute inset-0 opacity-45 mix-blend-multiply overflow-hidden rounded-[2.5rem] transition-opacity duration-700">
+          <div className="pointer-events-none absolute inset-0 opacity-25 overflow-hidden rounded-[2.5rem] transition-opacity duration-700">
             <LiquidEther
               colors={fluidColors}
               mouseForce={24}
@@ -89,7 +89,7 @@ export function Home() {
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
               <Link
                 to="/analyze"
-                className="group relative inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-8 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-rose-quartz-600 hover:shadow-lg active:scale-98 cursor-pointer"
+                className="group relative inline-flex items-center gap-2 rounded-full bg-obsidian-900 px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:bg-obsidian-800 hover:shadow-xl active:scale-98 cursor-pointer"
               >
                 <span>✨</span>
                 <span>{t('เริ่มการวิเคราะห์สีผิว', 'Start Shade Analysis')}</span>
@@ -99,7 +99,7 @@ export function Home() {
               </Link>
               <Link
                 to="/analyze?mode=manual"
-                className="inline-flex items-center gap-2 rounded-full border border-pearl-200 bg-white/80 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-obsidian-900 shadow-xs transition-all duration-200 hover:bg-white hover:border-rose-quartz-300 active:scale-98 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-obsidian-200 bg-white px-6 py-3.5 text-sm font-semibold text-obsidian-900 shadow-xs transition-all duration-200 hover:border-obsidian-900 hover:bg-pearl-50 active:scale-98 cursor-pointer"
               >
                 <span>🎨</span>
                 <span>{t('เลือกเฉดผิวเองจาก Monk Scale', 'Manual Monk Picker')}</span>
@@ -144,12 +144,22 @@ export function Home() {
               )}
             </p>
           </div>
-          <span className="text-xs font-semibold text-rose-quartz-600">
-            {t('แตะเพื่อดูเฉดสีและเปลี่ยนคลื่นสี', 'Tap shade to preview & shift fluid')}
-          </span>
+          <div className="flex items-center gap-2.5 self-start sm:self-auto rounded-full border border-obsidian-200 bg-white px-3.5 py-1.5 text-xs shadow-2xs">
+            <span
+              className="h-4 w-4 rounded-full border border-black/15"
+              style={{ backgroundColor: activeSkinHex }}
+            />
+            <span className="font-bold text-obsidian-900">MST {activeMonk}</span>
+            <Link
+              to={`/analyze?mode=manual&mst=${activeMonk}`}
+              className="font-semibold text-rose-quartz-700 hover:underline whitespace-nowrap"
+            >
+              {t('ใช้เฉดนี้วิเคราะห์ →', 'Use shade →')}
+            </Link>
+          </div>
         </div>
 
-        <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-3">
+        <div className="grid grid-cols-5 md:grid-cols-10 gap-2 sm:gap-3">
           {MONK_SCALE.map((m) => {
             const isSelected = activeMonk === m.level;
             return (
@@ -159,8 +169,8 @@ export function Home() {
                 onClick={() => setActiveMonk(m.level)}
                 className={`group relative rounded-2xl p-2.5 text-center transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? 'border border-rose-quartz-500 bg-white ring-2 ring-rose-quartz-400/30 shadow-studio scale-105'
-                    : 'border border-pearl-200/80 bg-white/80 hover:border-rose-quartz-300 hover:bg-white'
+                    ? 'border-2 border-obsidian-900 bg-white ring-2 ring-rose-quartz-300 shadow-studio scale-105'
+                    : 'border border-obsidian-200 bg-white/85 hover:border-obsidian-700 hover:bg-white'
                 }`}
               >
                 <div
@@ -252,7 +262,7 @@ export function Home() {
         <div className="pt-2">
           <Link
             to="/analyze"
-            className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-8 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-rose-quartz-600 transition-all duration-200 active:scale-98 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-obsidian-900 px-8 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-obsidian-800 transition-all duration-200 active:scale-98 cursor-pointer"
           >
             <span>✨</span>
             <span>{t('เข้าสู่สตูดิโอวิเคราะห์สีผิว', 'Enter Shade Studio')}</span>

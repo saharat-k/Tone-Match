@@ -31,7 +31,10 @@ export function Analyze() {
   const [currentStep, setCurrentStep] = useState<StudioStep>(1);
   const [activeTab, setActiveTab] = useState<'input' | 'preview'>('input');
   const [useManualMode, setUseManualMode] = useState(searchParams.get('mode') === 'manual');
-  const [manualMonk, setManualMonk] = useState<MonkLevel>(4);
+  const initialMstParam = Number(searchParams.get('mst'));
+  const [manualMonk, setManualMonk] = useState<MonkLevel>(
+    initialMstParam >= 1 && initialMstParam <= 10 ? (initialMstParam as MonkLevel) : 4
+  );
   const [features, setFeatures] = useState<SkinFeatureVector | null>(null);
   const [qualityIssues, setQualityIssues] = useState<QualityIssue[]>([]);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -102,9 +105,11 @@ export function Analyze() {
       .then((list) => {
         if (cancelled) return;
         setLiveMatches(list);
-        if (list.length > 0 && !selectedFoundation) {
-          setSelectedFoundation(list[0]);
-        }
+        setSelectedFoundation((prev) => {
+          if (list.length === 0) return null;
+          if (prev && list.some((m) => m.shade.id === prev.shade.id)) return prev;
+          return list[0];
+        });
       })
       .catch(() => {
         if (!cancelled) setLiveMatches([]);
@@ -113,7 +118,7 @@ export function Analyze() {
     return () => {
       cancelled = true;
     };
-  }, [liveAnalysis, thOnly, selectedFoundation]);
+  }, [liveAnalysis, thOnly]);
 
   const startCamera = async () => {
     setImgError(null);
@@ -244,96 +249,113 @@ export function Analyze() {
         </div>
 
         {/* Mobile Tab Switcher */}
-        <div className="flex lg:hidden rounded-full border border-pearl-200 bg-white/90 p-1 text-xs font-semibold shadow-2xs self-start">
+        <div className="flex lg:hidden rounded-full border border-obsidian-200 bg-white p-1 text-xs font-semibold shadow-2xs self-start">
           <button
             type="button"
             onClick={() => setActiveTab('input')}
-            className={`rounded-full px-4 py-1.5 transition ${
+            className={`rounded-full px-4 py-1.5 transition cursor-pointer ${
               activeTab === 'input'
-                ? 'bg-rose-quartz-500 text-white shadow-xs'
+                ? 'bg-obsidian-900 text-white shadow-xs'
                 : 'text-obsidian-700 hover:text-obsidian-900'
             }`}
           >
-            {t('เครื่องมือวิเคราะห์', 'Studio Controls')}
+            {t('1. เครื่องมือวิเคราะห์', '1. Studio Controls')}
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('preview')}
-            className={`rounded-full px-4 py-1.5 transition ${
+            className={`rounded-full px-4 py-1.5 transition cursor-pointer ${
               activeTab === 'preview'
-                ? 'bg-rose-quartz-500 text-white shadow-xs'
+                ? 'bg-obsidian-900 text-white shadow-xs'
                 : 'text-obsidian-700 hover:text-obsidian-900'
             }`}
           >
-            {t('ผลลัพธ์และรองพื้น', 'Live Matches')}
+            {t('2. ผลลัพธ์และรองพื้น', '2. Live Matches')}
           </button>
         </div>
       </div>
 
       {/* Side-by-Side Dual-Pane Workstation */}
-      <div className="grid lg:grid-cols-12 gap-8 items-start">
-        {/* Left Pane: Studio Input Controls (5 cols) */}
+      <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        {/* Left Pane: Studio Input Controls (6 cols) */}
         <div
-          className={`lg:col-span-6 space-y-6 ${
+          className={`lg:col-span-6 space-y-6 min-w-0 ${
             activeTab === 'preview' ? 'hidden lg:block' : 'block'
           }`}
         >
           {/* Step Pill Navigation */}
-          <div className="glass-card rounded-2xl p-2.5 grid grid-cols-3 gap-2">
+          <div className="glass-card rounded-2xl p-2 grid grid-cols-3 gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setCurrentStep(1)}
-              className={`flex items-center justify-center gap-1.5 rounded-xl py-2 px-3 text-xs font-semibold transition cursor-pointer ${
+              className={`flex items-center justify-center gap-1 rounded-xl py-2.5 px-2 sm:px-3 text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
                 currentStep === 1
-                  ? 'bg-rose-quartz-500 text-white shadow-xs'
-                  : 'text-obsidian-700 hover:bg-white/80'
+                  ? 'bg-obsidian-900 text-white shadow-sm'
+                  : 'bg-white/80 border border-obsidian-200/70 text-obsidian-700 hover:border-obsidian-900 hover:text-obsidian-900'
               }`}
             >
-              <span>1.</span>
-              <span>{t('ภาพถ่าย/สีผิว', 'Skin Tone')}</span>
+              <span>{Boolean(features) || useManualMode ? '✓' : '1.'}</span>
+              <span className="truncate">{t('ภาพถ่าย/สีผิว', 'Skin Tone')}</span>
             </button>
             <button
               type="button"
               onClick={() => setCurrentStep(2)}
-              className={`flex items-center justify-center gap-1.5 rounded-xl py-2 px-3 text-xs font-semibold transition cursor-pointer ${
+              className={`flex items-center justify-center gap-1 rounded-xl py-2.5 px-2 sm:px-3 text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
                 currentStep === 2
-                  ? 'bg-rose-quartz-500 text-white shadow-xs'
-                  : 'text-obsidian-700 hover:bg-white/80'
+                  ? 'bg-obsidian-900 text-white shadow-sm'
+                  : 'bg-white/80 border border-obsidian-200/70 text-obsidian-700 hover:border-obsidian-900 hover:text-obsidian-900'
               }`}
             >
-              <span>2.</span>
-              <span>{t('ตรวจคุณภาพ', 'Quality')}</span>
+              <span>{currentStep > 2 ? '✓' : '2.'}</span>
+              <span className="truncate">{t('ตรวจคุณภาพ', 'Quality')}</span>
             </button>
             <button
               type="button"
               onClick={() => setCurrentStep(3)}
-              className={`flex items-center justify-center gap-1.5 rounded-xl py-2 px-3 text-xs font-semibold transition cursor-pointer ${
+              className={`flex items-center justify-center gap-1 rounded-xl py-2.5 px-2 sm:px-3 text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
                 currentStep === 3
-                  ? 'bg-rose-quartz-500 text-white shadow-xs'
-                  : 'text-obsidian-700 hover:bg-white/80'
+                  ? 'bg-obsidian-900 text-white shadow-sm'
+                  : 'bg-white/80 border border-obsidian-200/70 text-obsidian-700 hover:border-obsidian-900 hover:text-obsidian-900'
               }`}
             >
               <span>3.</span>
-              <span>{t('อันเดอร์โทน', 'Undertone')}</span>
+              <span className="truncate">{t('อันเดอร์โทน', 'Undertone')}</span>
             </button>
           </div>
 
           {/* STEP 1: Face Scan & Monk Picker */}
           {currentStep === 1 && (
-            <div className="glass-card rounded-3xl p-6 sm:p-7 space-y-6 shadow-studio">
-              <div className="flex items-center justify-between pb-3 border-b border-pearl-200">
+            <div className="glass-card rounded-3xl p-5 sm:p-7 space-y-5 shadow-studio">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-pearl-200">
                 <h2 className="font-display font-bold text-lg text-obsidian-900">
                   {t('ขั้นตอนที่ 1: ตรวจจับสีผิวหน้า', 'Step 1: Face Capture & Skin Tone')}
                 </h2>
-                <button
-                  type="button"
-                  onClick={() => setUseManualMode(!useManualMode)}
-                  className="rounded-full border border-pearl-200 bg-white/90 px-3 py-1 text-xs font-semibold text-rose-quartz-600 hover:bg-rose-quartz-50 transition cursor-pointer"
-                >
-                  {useManualMode
-                    ? t('📷 สลับไปใช้กล้อง/อัปโหลดภาพ', '📷 Use Camera / Upload')
-                    : t('🎨 สลับไปเลือก Monk Scale เอง', '🎨 Pick Manually')}
-                </button>
+
+                {/* Explicit Mode Switcher */}
+                <div className="inline-flex rounded-full border border-obsidian-200 bg-white p-1 text-xs font-semibold self-start sm:self-auto shadow-2xs">
+                  <button
+                    type="button"
+                    onClick={() => setUseManualMode(false)}
+                    className={`rounded-full px-3 py-1 transition cursor-pointer whitespace-nowrap ${
+                      !useManualMode
+                        ? 'bg-obsidian-900 text-white shadow-xs'
+                        : 'text-obsidian-700 hover:text-obsidian-900'
+                    }`}
+                  >
+                    📷 {t('กล้อง / รูปถ่าย', 'Photo Scan')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setUseManualMode(true)}
+                    className={`rounded-full px-3 py-1 transition cursor-pointer whitespace-nowrap ${
+                      useManualMode
+                        ? 'bg-obsidian-900 text-white shadow-xs'
+                        : 'text-obsidian-700 hover:text-obsidian-900'
+                    }`}
+                  >
+                    🎨 {t('เลือก Monk เอง', 'Manual MST')}
+                  </button>
+                </div>
               </div>
 
               {!useManualMode ? (
@@ -398,6 +420,7 @@ export function Analyze() {
               ) : (
                 <div className="space-y-4">
                   <MonkScalePicker
+                    compact
                     selectedLevel={manualMonk}
                     onSelect={(lvl) => setManualMonk(lvl)}
                   />
@@ -408,7 +431,11 @@ export function Analyze() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(2)}
-                  className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-6 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-rose-quartz-600 transition cursor-pointer"
+                  className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold transition cursor-pointer ${
+                    features || useManualMode
+                      ? 'bg-obsidian-900 text-white shadow-md hover:bg-obsidian-800'
+                      : 'border border-obsidian-200 bg-white text-obsidian-900 hover:border-obsidian-900'
+                  }`}
                 >
                   <span>{t('ถัดไป: ตรวจสอบคุณภาพภาพ', 'Next: Quality Check')}</span>
                   <span>→</span>
@@ -426,18 +453,75 @@ export function Analyze() {
 
               <QualityWarningBanner issues={qualityIssues} />
 
-              <div className="flex justify-between pt-2">
+              {qualityIssues.length === 0 && (
+                <div
+                  className={`rounded-2xl border p-4 text-xs leading-relaxed ${
+                    features || useManualMode
+                      ? 'border-sage-200 bg-sage-50/70 text-sage-700'
+                      : 'border-obsidian-200 bg-pearl-50/80 text-obsidian-700'
+                  }`}
+                >
+                  {features ? (
+                    <div className="flex items-start gap-2.5">
+                      <span className="shrink-0 font-bold">✓</span>
+                      <div className="space-y-1">
+                        <p className="font-semibold text-obsidian-900">
+                          {t('คุณภาพภาพและแสงผ่านเกณฑ์', 'Lighting & Image Quality Passed')}
+                        </p>
+                        <p>
+                          {t(
+                            'ระบบไม่พบปัญหาแสงย้อน ความมืด หรือความเบลอ สามารถดำเนินการต่อได้ทันที',
+                            'No backlighting, underexposure, or motion blur detected. Ready for calibration.'
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                  ) : useManualMode ? (
+                    <div className="flex items-start gap-2.5">
+                      <span className="shrink-0 font-bold">🎨</span>
+                      <div className="space-y-1">
+                        <p className="font-semibold text-obsidian-900">
+                          {t('กำลังใช้โหมดเลือกเฉด Monk ด้วยตนเอง', 'Manual Monk Scale Mode Active')}
+                        </p>
+                        <p>
+                          {t(
+                            `คุณเลือกระดับ MST ${manualMonk} ด้วยตนเอง ข้ามการตรวจคุณภาพภาพถ่ายและทำแบบสอบถามอันเดอร์โทนต่อได้เลย`,
+                            `Manual MST ${manualMonk} selected. Skipping photo check—proceed to confirm your undertone.`
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-start gap-2.5">
+                      <span className="shrink-0 font-bold">ℹ️</span>
+                      <div className="space-y-1">
+                        <p className="font-semibold text-obsidian-900">
+                          {t('ยังไม่ได้ถ่ายภาพหรืออัปโหลดรูป', 'No Photo Scanned Yet')}
+                        </p>
+                        <p>
+                          {t(
+                            'ย้อนกลับไปขั้นตอนที่ 1 เพื่อถ่ายภาพ/เลือก Monk Scale หรือทำแบบสอบถามอันเดอร์โทนต่อในขั้นตอนถัดไป',
+                            'Return to Step 1 to scan a photo or pick a Monk level, or continue to the undertone quiz.'
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap justify-between gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setCurrentStep(1)}
-                  className="rounded-full border border-pearl-200 bg-white px-5 py-2 text-xs font-semibold text-obsidian-700 hover:bg-pearl-100 transition cursor-pointer"
+                  className="rounded-full border border-obsidian-200 bg-white px-5 py-2.5 text-xs font-semibold text-obsidian-900 hover:border-obsidian-900 transition cursor-pointer"
                 >
                   ← {t('ย้อนกลับ', 'Back')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrentStep(3)}
-                  className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-6 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-rose-quartz-600 transition cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-obsidian-900 px-6 py-2.5 text-xs font-semibold text-white shadow-md hover:bg-obsidian-800 transition cursor-pointer"
                 >
                   <span>{t('ถัดไป: ทำแบบสอบถามอันเดอร์โทน', 'Next: Undertone Quiz')}</span>
                   <span>→</span>
@@ -466,18 +550,18 @@ export function Analyze() {
 
               <UndertoneQuiz answers={quizAnswers} onChange={updateQuizAnswer} />
 
-              <div className="flex justify-between pt-3 border-t border-pearl-200">
+              <div className="flex flex-wrap justify-between gap-3 pt-3 border-t border-pearl-200">
                 <button
                   type="button"
                   onClick={() => setCurrentStep(2)}
-                  className="rounded-full border border-pearl-200 bg-white px-5 py-2 text-xs font-semibold text-obsidian-700 hover:bg-pearl-100 transition cursor-pointer"
+                  className="rounded-full border border-obsidian-200 bg-white px-5 py-2.5 text-xs font-semibold text-obsidian-900 hover:border-obsidian-900 transition cursor-pointer"
                 >
                   ← {t('ย้อนกลับ', 'Back')}
                 </button>
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-7 py-3 text-sm font-semibold text-white shadow-md hover:bg-rose-quartz-600 transition cursor-pointer active:scale-98"
+                  className="inline-flex items-center gap-2 rounded-full bg-obsidian-900 px-7 py-3 text-sm font-semibold text-white shadow-lg hover:bg-obsidian-800 transition cursor-pointer active:scale-98"
                 >
                   <span>✨</span>
                   <span>{t('บันทึกและเปิดดูสมุดผลลัพธ์ฉบับเต็ม', 'Open Full Beauty Dossier')}</span>
@@ -496,14 +580,14 @@ export function Analyze() {
         >
           {/* Live Skin Tone & Colorimetry Card */}
           <div className="glass-card rounded-3xl p-6 sm:p-7 space-y-5 shadow-studio">
-            <div className="flex items-center justify-between pb-3 border-b border-pearl-200">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-pearl-200">
               <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-rose-quartz-500 animate-pulse" />
                 <h3 className="font-display font-bold text-base text-obsidian-900">
                   {t('การวิเคราะห์สีผิวแบบสด (Live Dossier)', 'Live Colorimetry Dossier')}
                 </h3>
               </div>
-              <span className="rounded-full bg-rose-quartz-100 px-3 py-1 text-xs font-bold text-rose-quartz-800 border border-rose-quartz-200">
+              <span className="shrink-0 rounded-full bg-rose-quartz-100 px-3 py-1 text-xs font-bold text-rose-quartz-800 border border-rose-quartz-200">
                 MST {currentMonkLevel} • {liveAnalysis?.undertone.toUpperCase() || 'WARM'}
               </span>
             </div>
@@ -538,11 +622,11 @@ export function Analyze() {
 
             {/* Embedded Drag-to-Compare Slider */}
             <div className="space-y-2 pt-2">
-              <div className="flex items-center justify-between text-xs text-obsidian-700">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-obsidian-700">
                 <span className="font-semibold">
                   {t('เปรียบเทียบสีผิวจริงกับรองพื้น (Drag to Compare):', 'Live Drag-to-Compare:')}
                 </span>
-                <span className="text-obsidian-400 font-mono">
+                <span className="text-obsidian-500 font-mono">
                   {selectedFoundation?.shade.name || t('เฉดที่แมตช์สูงสุด', 'Top Match')}
                 </span>
               </div>
@@ -559,6 +643,7 @@ export function Analyze() {
 
           {/* Foundation Matches List in Pro Lab */}
           <FoundationMatchesList
+            compact
             matches={liveMatches}
             thOnly={thOnly}
             onToggleThOnly={setThOnly}
@@ -570,7 +655,7 @@ export function Analyze() {
             <button
               type="button"
               onClick={handleSubmit}
-              className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-8 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-rose-quartz-600 transition cursor-pointer active:scale-98"
+              className="inline-flex items-center gap-2 rounded-full bg-obsidian-900 px-8 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-obsidian-800 transition cursor-pointer active:scale-98"
             >
               <span>💄</span>
               <span>{t('ดูตลับเมคอัพพาเลทส่วนบุคคลฉบับเต็ม', 'View Full Personal Color Palette')}</span>

@@ -61,7 +61,7 @@ export function CameraCapture({
           <button
             type="button"
             onClick={onStartCamera}
-            className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-rose-quartz-600 transition-all duration-200 active:scale-98 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-obsidian-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-obsidian-800 hover:shadow-lg transition-all duration-200 active:scale-98 cursor-pointer"
           >
             <span>📷</span>
             <span>{t('เปิดกล้องถ่ายภาพใบหน้า', 'Open Face Camera')}</span>
@@ -71,7 +71,7 @@ export function CameraCapture({
             <button
               type="button"
               onClick={onCapture}
-              className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-rose-quartz-600 transition-all duration-200 active:scale-98 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-obsidian-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-obsidian-800 hover:shadow-lg transition-all duration-200 active:scale-98 cursor-pointer"
             >
               <span>✨</span>
               <span>{t('กดถ่ายและวิเคราะห์ทันที', 'Capture & Analyze Now')}</span>
@@ -79,16 +79,16 @@ export function CameraCapture({
             <button
               type="button"
               onClick={onStopCamera}
-              className="rounded-full border border-pearl-300 bg-white px-5 py-3 text-sm font-medium text-obsidian-700 hover:bg-pearl-100 hover:text-obsidian-900 transition-all duration-200 active:scale-98 cursor-pointer"
+              className="rounded-full border border-obsidian-200 bg-white px-5 py-3 text-sm font-semibold text-obsidian-800 hover:bg-pearl-100 hover:border-obsidian-900 transition-all duration-200 active:scale-98 cursor-pointer"
             >
               {t('ปิดกล้อง', 'Close Camera')}
             </button>
           </div>
         )}
 
-        <label className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-pearl-200 bg-white/90 px-5 py-3 text-sm font-medium text-obsidian-800 shadow-xs hover:bg-white hover:border-rose-quartz-300 transition-all duration-200 active:scale-98">
+        <label className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-full border border-obsidian-200 bg-white px-5 py-3 text-sm font-semibold text-obsidian-900 shadow-xs hover:bg-rose-quartz-50/40 hover:border-obsidian-900 transition-all duration-200 active:scale-98">
           <span>📁</span>
-          <span>{t('หรือ อัปโหลดรูปหน้าตรง', 'Or Upload Portrait Photo')}</span>
+          <span>{t('อัปโหลดรูปหน้าตรง', 'Upload Portrait Photo')}</span>
           <input type="file" accept="image/*" onChange={onFileUpload} className="hidden" />
         </label>
       </div>

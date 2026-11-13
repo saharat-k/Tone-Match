@@ -54,13 +54,13 @@ export function ColorPaletteDisplay({ undertone, palette }: Props) {
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex rounded-full border border-pearl-200 bg-white/80 p-1 text-xs font-semibold self-start sm:self-auto shadow-2xs">
+        <div className="flex flex-wrap rounded-full border border-obsidian-200 bg-white p-1 text-xs font-semibold self-start sm:self-auto shadow-2xs">
           <button
             type="button"
             onClick={() => setActiveCategory('all')}
             className={`rounded-full px-3 py-1 transition cursor-pointer ${
               activeCategory === 'all'
-                ? 'bg-rose-quartz-500 text-white shadow-xs'
+                ? 'bg-obsidian-900 text-white shadow-xs'
                 : 'text-obsidian-700 hover:text-obsidian-900'
             }`}
           >
@@ -73,7 +73,7 @@ export function ColorPaletteDisplay({ undertone, palette }: Props) {
               onClick={() => setActiveCategory(c.key)}
               className={`rounded-full px-3 py-1 transition cursor-pointer ${
                 activeCategory === c.key
-                  ? 'bg-rose-quartz-500 text-white shadow-xs'
+                  ? 'bg-obsidian-900 text-white shadow-xs'
                   : 'text-obsidian-700 hover:text-obsidian-900'
               }`}
             >

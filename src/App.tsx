@@ -34,9 +34,9 @@ export function Layout() {
     <div className="min-h-screen flex flex-col bg-canvas text-obsidian-900 selection:bg-rose-quartz-100 selection:text-rose-quartz-800">
       {/* Floating Glassmorphic Header */}
       <header className="sticky top-3 z-40 px-3 sm:px-6">
-        <div className="max-w-5xl mx-auto rounded-full glass-surface px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between shadow-studio transition-all duration-300">
+        <div className="max-w-6xl mx-auto rounded-3xl sm:rounded-full glass-surface px-4 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-wrap items-center justify-between gap-y-2 gap-x-3 shadow-studio transition-all duration-300">
           {/* Brand Mark */}
-          <Link to="/" className="group flex items-center gap-2.5">
+          <Link to="/" className="group flex items-center gap-2.5 shrink-0">
             <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-rose-quartz-500 via-rose-quartz-200 to-sage-500 p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
               <span className="h-full w-full rounded-full bg-white flex items-center justify-center">
                 <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-br from-rose-quartz-500 to-rose-quartz-400 opacity-90" />
@@ -44,7 +44,7 @@ export function Layout() {
             </span>
             <div className="flex flex-col">
               <span className="font-display font-bold text-base sm:text-lg tracking-tight text-obsidian-900">
-                Tone<span className="text-rose-quartz-500">Match</span>
+                Tone<span className="text-rose-quartz-600">Match</span>
               </span>
               <span className="hidden sm:inline text-[9px] -mt-1 font-medium tracking-wider text-obsidian-400 uppercase">
                 Personal Color & Shade Studio
@@ -53,17 +53,17 @@ export function Layout() {
           </Link>
 
           {/* Navigation & Language Controls */}
-          <nav className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
+          <nav className="flex flex-wrap items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
             {navLinks.map((link) => {
               const active = location.pathname === link.to;
               return (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`rounded-full px-3 sm:px-4 py-1.5 transition-all duration-200 ${
+                  className={`whitespace-nowrap rounded-full px-3 sm:px-4 py-1.5 transition-all duration-200 ${
                     active
-                      ? 'bg-rose-quartz-500 text-white font-semibold shadow-xs'
-                      : 'text-obsidian-700 hover:text-obsidian-900 hover:bg-white/80'
+                      ? 'bg-obsidian-900 text-white font-semibold shadow-sm'
+                      : 'text-obsidian-700 hover:text-obsidian-900 hover:bg-white'
                   }`}
                 >
                   {t(link.labelTh, link.labelEn)}
@@ -75,7 +75,7 @@ export function Layout() {
             <button
               type="button"
               onClick={() => setLang(lang === 'th' ? 'en' : 'th')}
-              className="ml-1 sm:ml-2 rounded-full border border-pearl-200 bg-white/90 px-2.5 sm:px-3 py-1 text-xs font-semibold text-obsidian-700 shadow-xs hover:bg-rose-quartz-50 hover:text-obsidian-900 transition active:scale-95 cursor-pointer"
+              className="ml-0.5 sm:ml-2 whitespace-nowrap rounded-full border border-obsidian-200 bg-white px-2.5 sm:px-3 py-1 text-xs font-semibold text-obsidian-800 shadow-xs hover:border-obsidian-900 transition active:scale-95 cursor-pointer"
               title="Switch Language"
             >
               {lang === 'th' ? '🇹🇭 TH | EN' : '🇬🇧 EN | TH'}
@@ -85,7 +85,7 @@ export function Layout() {
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <ErrorBoundary>
           <Suspense fallback={<PageFallback />}>
             <Outlet />
@@ -95,7 +95,7 @@ export function Layout() {
 
       {/* Refined Minimalist Luxury Footer */}
       <footer className="mt-auto border-t border-pearl-200/80 bg-white/50 backdrop-blur-md py-6 text-xs text-obsidian-400">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-sage-500 animate-pulse" />
             <span className="font-medium text-obsidian-700">

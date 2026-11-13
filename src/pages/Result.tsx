@@ -96,7 +96,7 @@ export function Result() {
         <div className="pt-2">
           <Link
             to="/analyze"
-            className="inline-flex items-center gap-2 rounded-full bg-rose-quartz-500 px-7 py-3 text-sm font-semibold text-white shadow-xs hover:bg-rose-quartz-600 transition"
+            className="inline-flex items-center gap-2 rounded-full bg-obsidian-900 px-7 py-3 text-sm font-semibold text-white shadow-md hover:bg-obsidian-800 transition"
           >
             <span>✨</span>
             <span>{t('ไปห้องวิเคราะห์สีผิว', 'Go to Shade Studio')}</span>
@@ -115,7 +115,7 @@ export function Result() {
         <p className="text-xs text-rose-quartz-600">{analysisError}</p>
         <Link
           to="/analyze"
-          className="inline-block rounded-full bg-rose-quartz-500 px-6 py-2.5 text-xs font-semibold text-white hover:bg-rose-quartz-600 transition"
+          className="inline-block rounded-full bg-obsidian-900 px-6 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-obsidian-800 transition"
         >
           {t('ลองใหม่อีกครั้ง', 'Try Again')}
         </Link>
@@ -255,14 +255,14 @@ Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${to
             <button
               type="button"
               onClick={handleCopySummary}
-              className="rounded-full border border-pearl-200 bg-white/90 px-4 py-2 text-xs font-semibold text-obsidian-900 shadow-2xs hover:bg-rose-quartz-50 transition cursor-pointer active:scale-95"
+              className="rounded-full border border-obsidian-200 bg-white px-4 py-2 text-xs font-semibold text-obsidian-900 shadow-2xs hover:border-obsidian-900 transition cursor-pointer active:scale-95"
             >
               {copyFeedback ? '✓ Copied! ✨' : '📋 ' + t('คัดลอกสรุปผล', 'Copy Summary')}
             </button>
             <button
               type="button"
               onClick={() => setShowOverrideModal(!showOverrideModal)}
-              className="rounded-full border border-pearl-200 bg-white/90 px-4 py-2 text-xs font-semibold text-obsidian-700 hover:text-obsidian-900 hover:bg-pearl-100 transition cursor-pointer active:scale-95"
+              className="rounded-full border border-obsidian-200 bg-white px-4 py-2 text-xs font-semibold text-obsidian-900 hover:border-obsidian-900 transition cursor-pointer active:scale-95"
             >
               ⚙️ {t('ปรับเฉดสีผิวเอง', 'Adjust Shade')}
             </button>
@@ -272,7 +272,7 @@ Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${to
                 clearSession();
                 navigate('/analyze');
               }}
-              className="rounded-full border border-pearl-200 px-3.5 py-2 text-xs font-medium text-obsidian-500 hover:bg-pearl-100 transition cursor-pointer"
+              className="rounded-full border border-obsidian-200 bg-white/80 px-3.5 py-2 text-xs font-medium text-obsidian-700 hover:border-obsidian-900 hover:text-obsidian-900 transition cursor-pointer"
             >
               {t('เริ่มใหม่', 'Start Over')}
             </button>

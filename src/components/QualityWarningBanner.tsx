@@ -10,12 +10,15 @@ export function QualityWarningBanner({ issues }: Props) {
   if (!issues || issues.length === 0) return null;
 
   return (
-    <div className="rounded-xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-900 space-y-1.5">
-      <div className="font-semibold">⚠️ {t('คำเตือนสภาพแสงในรูป:', 'Lighting Quality Notice:')}</div>
-      <p>
+    <div className="rounded-2xl bg-[#FFF9E6] border border-[#F3DE9C] p-4 text-xs text-[#7A5B0B] space-y-1.5 shadow-2xs">
+      <div className="flex items-center gap-2 font-bold text-sm text-[#8C660D]">
+        <span>⚠️</span>
+        <span>{t('คำแนะนำเรื่องสภาพแสงในภาพ:', 'Lighting Quality Notice:')}</span>
+      </div>
+      <p className="leading-relaxed">
         {t(
-          'ตรวจพบว่าแสงในภาพมืด/สว่างเกินไปหรือมีแสงสีเพี้ยนแรง ระบบได้จำกัดเพดานแก้สีไว้แล้ว แต่คุณสามารถถ่ายใหม่ในแสงธรรมชาติ หรือสลับไปเลือกเฉดผิวเองจาก Monk Scale ได้',
-          'Strong lighting cast or extreme brightness detected. Gains were safely clamped, or you can switch to manual Monk selection.'
+          'ระบบตรวจพบว่าแสงในภาพอาจมืด สว่าง หรือมีแสงไฟสีส้มสะท้อนมากเกินไป เราได้จำกัดเพดานการปรับสีเพื่อป้องกันความคลาดเคลื่อน คุณสามารถถ่ายใหม่ในแสงธรรมชาติ หรือเลือกเฉดผิวเองจาก Monk Scale ได้เสมอ',
+          'Extreme brightness or color cast detected. Sclera gains were clamped to preserve true skin undertone, or you can pick your shade manually.'
         )}
       </p>
     </div>

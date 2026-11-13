@@ -105,8 +105,8 @@ export function UndertoneQuiz({ answers, onChange }: Props) {
                   onClick={() => onChange(qIdx, opt.value)}
                   className={`group flex items-center justify-between gap-2.5 rounded-xl border p-3 text-left text-xs font-medium transition-all duration-200 cursor-pointer ${
                     active
-                      ? 'border-rose-quartz-500 bg-rose-quartz-50/80 text-rose-quartz-800 ring-1 ring-rose-quartz-400 shadow-xs'
-                      : 'border-pearl-200 bg-white/80 text-obsidian-700 hover:border-rose-quartz-300 hover:bg-white hover:text-obsidian-900'
+                      ? 'border-obsidian-900 bg-obsidian-900 text-white shadow-sm'
+                      : 'border-obsidian-200 bg-white text-obsidian-700 hover:border-obsidian-900 hover:text-obsidian-900'
                   }`}
                 >
                   <span className="leading-tight">{t(opt.labelTh, opt.labelEn)}</span>

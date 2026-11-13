@@ -22,6 +22,7 @@
   --color-rose-quartz-400: #e8928a;
   --color-rose-quartz-500: #d47a72;
   --color-rose-quartz-600: #ba5e56;
+  --color-rose-quartz-700: #9f423b;
   --color-rose-quartz-800: #7b3832;
 
   /* Botanical Sage Health Accent */
@@ -68,6 +69,7 @@ body {
   background-color: var(--color-canvas);
   color: var(--color-obsidian-900);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1,

@@ -34,6 +34,7 @@
 - 💡 **Sclera + Clamped Shades-of-Gray White Balance:** ปรับสมดุลแสงขาวด้วยพิกเซลตาขาวและอัลกอริทึม Shades-of-Gray ($p=6$) พร้อมจำกัดเพดาน Gain ในช่วง $[0.88, 1.15]$ เพื่อรักษาสัญญาณอันเดอร์โทนไม่ให้ถูกทำลาย
 - 💄 **Foundation Matching (6,779 Shades):** กรองด้วย Lightness Gate ($|\Delta L^*| \le 6.0$) และจัดอันดับด้วยระยะห่างการรับรู้สี $\Delta E_{2000}$ พร้อมคำนวณ Match% ตามหลัก Colorimetry
 - 🇹🇭 **Thai Market Filter:** ตัวกรองค้นหาเฉพาะแบรนด์ที่มีเคาน์เตอร์และวางจำหน่ายในประเทศไทย (Eveandboy, Sephora TH, ห้างสรรพสินค้าชั้นนำ)
+- 🌊 **LiquidEther Ambient Fluid Canvas:** ระบบจำลองของเหลวแบบเรียลไทม์ (WebGL Navier-Stokes Fluid Dynamics) ที่ผสานสีผิว Monk Scale และอันเดอร์โทนของผู้ใช้เข้ากับการเคลื่อนไหวของเมาส์และระบบ Auto-Driver ให้ประสบการณ์ความงามแบบมีชีวิตชีวา (Living Canvas)
 - 🔌 **Pluggable Architecture:** สถาปัตยกรรมแบบ Decoupled แยกสัญญาเชื่อมต่อ (`SkinAnalyzer`, `ProductMatcher`, `WhiteBalanceStrategy`) รองรับการเชื่อมต่อไปยังโมเดล Hugging Face หรือ REST API ภายนอกได้ทันที
 
 ---
