@@ -1,1 +1,123 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+
+  /* Luminous Pearl & Studio Canvas */
+  --color-canvas: #fcfcfd;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f7f7fa;
+
+  --color-pearl-50: #fcfcfd;
+  --color-pearl-100: #f7f7fa;
+  --color-pearl-200: #efeff4;
+  --color-pearl-300: #e5e5ea;
+
+  /* Soft Rose Quartz Accents */
+  --color-rose-quartz-50: #fdf8f7;
+  --color-rose-quartz-100: #f9eceb;
+  --color-rose-quartz-200: #f3d8d5;
+  --color-rose-quartz-300: #e9b3ad;
+  --color-rose-quartz-400: #e8928a;
+  --color-rose-quartz-500: #d47a72;
+  --color-rose-quartz-600: #ba5e56;
+  --color-rose-quartz-800: #7b3832;
+
+  /* Botanical Sage Health Accent */
+  --color-sage-50: #f4f8f5;
+  --color-sage-100: #e4efe7;
+  --color-sage-200: #cbe0d1;
+  --color-sage-500: #3e6b52;
+  --color-sage-600: #325642;
+  --color-sage-800: #1f3629;
+
+  /* High-Contrast Obsidian / Graphite Ink */
+  --color-obsidian-900: #18181b;
+  --color-obsidian-800: #27272a;
+  --color-obsidian-700: #3f3f46;
+  --color-obsidian-500: #71717a;
+  --color-obsidian-400: #a1a1aa;
+  --color-obsidian-200: #e4e4e7;
+  --color-obsidian-100: #f4f4f5;
+
+  /* Legacy aliases for backwards compatibility */
+  --color-herb-50: var(--color-sage-50);
+  --color-herb-100: var(--color-sage-100);
+  --color-herb-500: var(--color-sage-500);
+  --color-herb-600: var(--color-sage-600);
+  --color-herb-800: var(--color-sage-800);
+
+  --color-rose-nude-50: var(--color-rose-quartz-50);
+  --color-rose-nude-100: var(--color-rose-quartz-100);
+  --color-rose-nude-500: var(--color-rose-quartz-500);
+  --color-rose-nude-600: var(--color-rose-quartz-600);
+
+  --color-biscuit-100: #f4eae0;
+  --color-biscuit-200: #ead8c7;
+  --color-biscuit-300: #ddc3ac;
+
+  --color-ink-900: var(--color-obsidian-900);
+  --color-ink-700: var(--color-obsidian-700);
+  --color-ink-500: var(--color-obsidian-500);
+  --color-ink-400: var(--color-obsidian-400);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-obsidian-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Glassmorphism surfaces */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 30px -10px rgba(24, 24, 27, 0.05),
+    0 2px 6px -1px rgba(24, 24, 27, 0.02);
+}
+
+.glass-card-subtle {
+  background: rgba(247, 247, 250, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(228, 228, 231, 0.6);
+}
+
+/* Multi-layered soft diffused studio shadows */
+.shadow-studio {
+  box-shadow:
+    0 4px 20px -2px rgba(24, 24, 27, 0.04),
+    0 2px 6px -1px rgba(24, 24, 27, 0.02);
+}
+
+.shadow-studio-hover {
+  box-shadow:
+    0 16px 36px -6px rgba(24, 24, 27, 0.08),
+    0 4px 12px -2px rgba(24, 24, 27, 0.03);
+}
+
+.shadow-glass-float {
+  box-shadow:
+    0 20px 45px -10px rgba(212, 122, 114, 0.12),
+    0 8px 18px -4px rgba(24, 24, 27, 0.04);
+}
