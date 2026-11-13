@@ -55,7 +55,9 @@ export function Home() {
               className="inline-flex items-center gap-1.5 rounded-full glass-surface px-3 py-1 text-[11px] font-medium text-obsidian-700 hover:text-obsidian-900 hover:bg-white transition cursor-pointer"
               title="Toggle Living Fluid Dynamics"
             >
-              <span className={enableFluid ? 'text-rose-quartz-500 font-bold' : 'text-obsidian-400'}>
+              <span
+                className={enableFluid ? 'text-rose-quartz-500 font-bold' : 'text-obsidian-400'}
+              >
                 {enableFluid ? '✨' : '○'}
               </span>
               <span>
@@ -91,7 +93,9 @@ export function Home() {
               >
                 <span>✨</span>
                 <span>{t('เริ่มการวิเคราะห์สีผิว', 'Start Shade Analysis')}</span>
-                <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                <span className="transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
               </Link>
               <Link
                 to="/analyze?mode=manual"
@@ -174,7 +178,10 @@ export function Home() {
       {/* Editorial Value Pillars with 3D Tilt Cards */}
       <section className="grid md:grid-cols-3 gap-6">
         <TiltCard maxTilt={6}>
-          <AmbientGlow color="rgba(62, 107, 82, 0.08)" className="h-full rounded-3xl glass-card p-7 space-y-4 shadow-studio hover:shadow-studio-hover transition-all">
+          <AmbientGlow
+            color="rgba(62, 107, 82, 0.08)"
+            className="h-full rounded-3xl glass-card p-7 space-y-4 shadow-studio hover:shadow-studio-hover transition-all"
+          >
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-100 text-xl text-sage-600">
               👁️
             </div>
@@ -191,7 +198,10 @@ export function Home() {
         </TiltCard>
 
         <TiltCard maxTilt={6}>
-          <AmbientGlow color="rgba(212, 122, 114, 0.1)" className="h-full rounded-3xl glass-card p-7 space-y-4 shadow-studio hover:shadow-studio-hover transition-all">
+          <AmbientGlow
+            color="rgba(212, 122, 114, 0.1)"
+            className="h-full rounded-3xl glass-card p-7 space-y-4 shadow-studio hover:shadow-studio-hover transition-all"
+          >
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-quartz-100 text-xl text-rose-quartz-600">
               🔬
             </div>
@@ -208,7 +218,10 @@ export function Home() {
         </TiltCard>
 
         <TiltCard maxTilt={6}>
-          <AmbientGlow color="rgba(212, 122, 114, 0.08)" className="h-full rounded-3xl glass-card p-7 space-y-4 shadow-studio hover:shadow-studio-hover transition-all">
+          <AmbientGlow
+            color="rgba(212, 122, 114, 0.08)"
+            className="h-full rounded-3xl glass-card p-7 space-y-4 shadow-studio hover:shadow-studio-hover transition-all"
+          >
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pearl-200 text-xl text-obsidian-800">
               💄
             </div>

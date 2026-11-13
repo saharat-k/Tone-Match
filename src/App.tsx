@@ -13,7 +13,9 @@ export function PageFallback() {
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
       <div className="h-8 w-8 animate-spin rounded-full border-2 border-rose-quartz-500 border-t-transparent" />
-      <span className="text-xs font-medium tracking-wide text-obsidian-500">ToneMatch Studio...</span>
+      <span className="text-xs font-medium tracking-wide text-obsidian-500">
+        ToneMatch Studio...
+      </span>
     </div>
   );
 }
@@ -113,21 +115,22 @@ export function Layout() {
   );
 }
 
-const router = typeof window !== 'undefined'
-  ? createHashRouter([
-      {
-        path: '/',
-        element: <Layout />,
-        children: [
-          { index: true, element: <Home /> },
-          { path: 'analyze', element: <Analyze /> },
-          { path: 'result', element: <Result /> },
-          { path: 'method', element: <Method /> },
-          { path: 'privacy', element: <Privacy /> },
-        ],
-      },
-    ])
-  : null;
+const router =
+  typeof window !== 'undefined'
+    ? createHashRouter([
+        {
+          path: '/',
+          element: <Layout />,
+          children: [
+            { index: true, element: <Home /> },
+            { path: 'analyze', element: <Analyze /> },
+            { path: 'result', element: <Result /> },
+            { path: 'method', element: <Method /> },
+            { path: 'privacy', element: <Privacy /> },
+          ],
+        },
+      ])
+    : null;
 
 export function App() {
   if (!router) {
