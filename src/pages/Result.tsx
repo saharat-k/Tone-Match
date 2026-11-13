@@ -170,7 +170,7 @@ Skin Depth: Monk Scale MST ${analysis.monkLevel} (${monkSwatch.hex})
 Undertone: ${analysis.undertone.toUpperCase()}
 ITA°: ${analysis.itaAngle}°
 CIELAB: L*=${analysis.skinLab.L}, a*=${analysis.skinLab.a}, b*=${analysis.skinLab.b}
-Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${topMatch.shade.name}) - ${topMatch.matchPercentage}% match` : 'N/A'}`;
+Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${topMatch.shade.name}) - ${topMatch.matchPercent}% match` : 'N/A'}`;
 
     navigator.clipboard?.writeText(summaryText).then(() => {
       setCopyFeedback(true);
@@ -178,8 +178,7 @@ Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${to
     });
   };
 
-  const currentFoundationHex =
-    selectedMatch?.shade.hex ?? matches[0]?.shade.hex ?? '#eadaba';
+  const currentFoundationHex = selectedMatch?.shade.hex ?? matches[0]?.shade.hex ?? '#eadaba';
 
   return (
     <div className="space-y-10">
@@ -286,7 +285,10 @@ Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${to
             <span className="font-semibold flex items-center gap-2">
               <span>🔍</span>
               <span>
-                {t('เปรียบเทียบเฉดสีจริงกับรองพื้นที่เลือก (Drag to Compare):', 'Compare Skin with Foundation:')}
+                {t(
+                  'เปรียบเทียบเฉดสีจริงกับรองพื้นที่เลือก (Drag to Compare):',
+                  'Compare Skin with Foundation:'
+                )}
               </span>
             </span>
             <span className="font-mono text-obsidian-500">

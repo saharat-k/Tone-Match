@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, type ReactNode, type CSSProperties } from 'react';
 
 export interface AmbientGlowProps {
-  children: ReactNode;
+  children?: ReactNode;
   className?: string;
   style?: CSSProperties;
   color?: string;

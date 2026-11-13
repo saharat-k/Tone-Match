@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { useNavigate, useSearchParams, Link } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import type {
   MonkLevel,
   QuizAnswer,
@@ -18,7 +18,7 @@ import { UndertoneQuiz } from '../components/UndertoneQuiz';
 import { QualityWarningBanner } from '../components/QualityWarningBanner';
 import { CompareSlider } from '../components/CompareSlider';
 import { FoundationMatchesList } from '../components/FoundationMatchesList';
-import { MONK_SCALE, nearestMonkLevel } from '../lib/color';
+import { MONK_SCALE } from '../lib/color';
 import { createSkinAnalyzer, createProductMatcher } from '../lib/adapters/remoteApi';
 
 type StudioStep = 1 | 2 | 3;
@@ -218,8 +218,7 @@ export function Analyze() {
   };
 
   const currentMonkLevel = liveAnalysis?.monkLevel ?? manualMonk;
-  const currentSkinHex =
-    MONK_SCALE.find((m) => m.level === currentMonkLevel)?.hex ?? '#eadaba';
+  const currentSkinHex = MONK_SCALE.find((m) => m.level === currentMonkLevel)?.hex ?? '#eadaba';
   const currentFoundationHex =
     selectedFoundation?.shade.hex ?? liveMatches[0]?.shade.hex ?? '#e0c29f';
 
@@ -351,7 +350,12 @@ export function Analyze() {
                   {isAnalyzingImg && (
                     <div className="flex items-center justify-center gap-3 p-4 rounded-2xl bg-pearl-100 text-xs text-obsidian-700 font-medium">
                       <div className="h-4 w-4 animate-spin rounded-full border-2 border-rose-quartz-500 border-t-transparent" />
-                      <span>{t('กำลังรัน MediaPipe Vision วิเคราะห์ผิว...', 'Running MediaPipe Face Landmarker...')}</span>
+                      <span>
+                        {t(
+                          'กำลังรัน MediaPipe Vision วิเคราะห์ผิว...',
+                          'Running MediaPipe Face Landmarker...'
+                        )}
+                      </span>
                     </div>
                   )}
 
@@ -363,7 +367,10 @@ export function Analyze() {
                         onClick={() => setUseManualMode(true)}
                         className="font-bold underline cursor-pointer"
                       >
-                        {t('คลิกที่นี่เพื่อเลือกเฉดสีผิวเองจาก Monk Scale', 'Click here to pick your Monk shade manually')}
+                        {t(
+                          'คลิกที่นี่เพื่อเลือกเฉดสีผิวเองจาก Monk Scale',
+                          'Click here to pick your Monk shade manually'
+                        )}
                       </button>
                     </div>
                   )}
@@ -417,11 +424,7 @@ export function Analyze() {
                 {t('ขั้นตอนที่ 2: ตรวจสอบแสงและคุณภาพภาพ', 'Step 2: Lighting & Image Quality')}
               </h2>
 
-              <QualityWarningBanner
-                issues={qualityIssues}
-                hasPreview={Boolean(previewUrl)}
-                isManualMode={useManualMode}
-              />
+              <QualityWarningBanner issues={qualityIssues} />
 
               <div className="flex justify-between pt-2">
                 <button
@@ -448,7 +451,10 @@ export function Analyze() {
             <div className="glass-card rounded-3xl p-6 sm:p-7 space-y-6 shadow-studio">
               <div className="space-y-1 pb-3 border-b border-pearl-200">
                 <h2 className="font-display font-bold text-lg text-obsidian-900">
-                  {t('ขั้นตอนที่ 3: แบบสอบถามยืนยันอันเดอร์โทน (4 ข้อ)', 'Step 3: Undertone Confirmation (4 Questions)')}
+                  {t(
+                    'ขั้นตอนที่ 3: แบบสอบถามยืนยันอันเดอร์โทน (4 ข้อ)',
+                    'Step 3: Undertone Confirmation (4 Questions)'
+                  )}
                 </h2>
                 <p className="text-xs text-obsidian-500">
                   {t(
@@ -525,9 +531,7 @@ export function Analyze() {
                   {t('ความมั่นใจ', 'Confidence')}
                 </div>
                 <div className="font-mono text-base font-bold text-sage-600">
-                  {liveAnalysis?.confidenceScore
-                    ? `${Math.round(liveAnalysis.confidenceScore * 100)}%`
-                    : '94%'}
+                  {liveAnalysis?.confidence ? liveAnalysis.confidence.toUpperCase() : 'HIGH'}
                 </div>
               </div>
             </div>

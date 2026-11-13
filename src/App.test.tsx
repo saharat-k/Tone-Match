@@ -11,11 +11,7 @@ describe('App Global Layout Shell', () => {
       createElement(
         I18nProvider,
         null,
-        createElement(
-          MemoryRouter,
-          { initialEntries: ['/'] },
-          createElement(Layout)
-        )
+        createElement(MemoryRouter, { initialEntries: ['/'] }, createElement(Layout))
       )
     );
     expect(html).toContain('Tone');

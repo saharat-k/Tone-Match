@@ -110,7 +110,7 @@ export function FoundationMatchesList({
                       </div>
 
                       <span className="rounded-full bg-rose-quartz-100 px-2.5 py-1 text-xs font-bold text-rose-quartz-800 border border-rose-quartz-200">
-                        {item.matchPercentage}%
+                        {item.matchPercent}%
                       </span>
                     </div>
 
@@ -123,14 +123,15 @@ export function FoundationMatchesList({
                         {item.shade.product}
                       </div>
                       <div className="text-xs font-medium text-obsidian-700">
-                        {t('เฉด:', 'Shade:')} <span className="font-semibold">{item.shade.name}</span>
+                        {t('เฉด:', 'Shade:')}{' '}
+                        <span className="font-semibold">{item.shade.name}</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-2 pt-2 border-t border-pearl-200/80">
                     {/* Thai Counter Badge */}
-                    {item.shade.availableInTh ? (
+                    {item.shade.availableInTH ? (
                       <div className="flex items-center gap-1.5 text-[11px] font-medium text-sage-600">
                         <span>🇹🇭</span>
                         <span>{t('เคาน์เตอร์ไทย (Sephora/Eve)', 'Thailand Counter')}</span>
@@ -144,8 +145,8 @@ export function FoundationMatchesList({
 
                     {/* Delta E metric */}
                     <div className="flex items-center justify-between text-[10px] text-obsidian-400 font-mono">
-                      <span>ΔE₀₀: {item.deltaE2000.toFixed(2)}</span>
-                      <span>ΔL*: {item.deltaL.toFixed(1)}</span>
+                      <span>ΔE₀₀: {item.deltaE.toFixed(2)}</span>
+                      <span>ΔE_eff: {item.deltaEEff.toFixed(1)}</span>
                     </div>
                   </div>
                 </div>

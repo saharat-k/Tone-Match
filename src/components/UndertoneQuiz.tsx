@@ -85,10 +85,7 @@ export function UndertoneQuiz({ answers, onChange }: Props) {
   return (
     <div className="space-y-4">
       {UNDERTONE_QUIZ_QUESTIONS.map((q, qIdx) => (
-        <div
-          key={q.id}
-          className="rounded-2xl glass-card-subtle p-4 sm:p-5 shadow-2xs space-y-3"
-        >
+        <div key={q.id} className="rounded-2xl glass-card-subtle p-4 sm:p-5 shadow-2xs space-y-3">
           <div className="flex items-center gap-2">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-quartz-100 text-[11px] font-bold text-rose-quartz-800">
               {qIdx + 1}

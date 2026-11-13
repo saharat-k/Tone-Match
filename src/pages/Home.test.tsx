@@ -8,11 +8,7 @@ import { Home } from './Home';
 describe('Home Page', () => {
   it('renders floating glass hero card with primary analysis CTA and fluid toggle', () => {
     const html = renderToString(
-      createElement(
-        I18nProvider,
-        null,
-        createElement(MemoryRouter, null, createElement(Home))
-      )
+      createElement(I18nProvider, null, createElement(MemoryRouter, null, createElement(Home)))
     );
     expect(html).toContain('glass-card');
     expect(html).toContain('Monk Skin Tone Scale');

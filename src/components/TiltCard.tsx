@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, type ReactNode, type CSSProperties } from 'react';
 
 export interface TiltCardProps {
-  children: ReactNode;
+  children?: ReactNode;
   className?: string;
   style?: CSSProperties;
   maxTilt?: number;
@@ -29,7 +29,9 @@ export function TiltCard({
       const tiltX = (0.5 - y) * maxTilt * 2;
       const tiltY = (x - 0.5) * maxTilt * 2;
 
-      setTransform(`perspective(1000px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`);
+      setTransform(
+        `perspective(1000px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`
+      );
       if (glare) {
         setGlarePosition({
           x: Math.round(x * 100),

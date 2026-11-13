@@ -121,3 +121,15 @@ h4,
     0 20px 45px -10px rgba(212, 122, 114, 0.12),
     0 8px 18px -4px rgba(24, 24, 27, 0.04);
 }
+
+/* Accessibility & Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
