@@ -22,4 +22,14 @@ describe('LiquidEther React Component', () => {
     const html = renderToString(createElement(LiquidEther));
     expect(html).toContain('canvas');
   });
+
+  it('contains fallback CSS mesh gradient layer', () => {
+    const html = renderToString(
+      createElement(LiquidEther, {
+        colors: ['#eadaba', '#d47a72', '#faf9f6'],
+      })
+    );
+    expect(html).toContain('liquid-ether-container');
+    expect(html).toContain('css-mesh-fallback');
+  });
 });
