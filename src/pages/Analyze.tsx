@@ -238,7 +238,9 @@ export function Analyze() {
               100% Client-Side Privacy
             </span>
             <span>•</span>
-            <span>{t('ภาพถ่ายประมวลผลใน RAM ไร้การส่งขึ้นเซิร์ฟเวอร์', 'Zero Server Biometric Upload')}</span>
+            <span>
+              {t('ภาพถ่ายประมวลผลใน RAM ไร้การส่งขึ้นเซิร์ฟเวอร์', 'Zero Server Biometric Upload')}
+            </span>
           </div>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-obsidian-900 tracking-tight">
             {t('สตูดิโอวิเคราะห์สีผิวและอันเดอร์โทน', 'Personal Colorimetry & Shade Studio')}
@@ -388,7 +390,10 @@ export function Analyze() {
                       </span>
                       <div className="text-obsidian-500 font-mono-telemetry text-[11px]">
                         {features
-                          ? t('สกัดพิกเซลผิว 4 ตำแหน่งสำเร็จ (Forehead, Cheeks, Chin) ✓', '4-ROI skin sampling calibrated ✓')
+                          ? t(
+                              'สกัดพิกเซลผิว 4 ตำแหน่งสำเร็จ (Forehead, Cheeks, Chin) ✓',
+                              '4-ROI skin sampling calibrated ✓'
+                            )
                           : t('กำลังรอการสกัดค่าสี...', 'Awaiting colorimetry...')}
                       </div>
                     </div>
@@ -418,8 +423,14 @@ export function Analyze() {
                 <span className="font-bold text-emerald-600">✓</span>
                 <p>
                   {features
-                    ? t('แสงสว่างและภาพถ่ายผ่านเกณฑ์ความแม่นยำสูง', 'Lighting passed studio-grade tolerance.')
-                    : t('พร้อมสำหรับการสแกนแสงธรรมชาติหรือเลือกเฉด Monk Scale', 'Awaiting natural daylight capture or Monk Scale selection.')}
+                    ? t(
+                        'แสงสว่างและภาพถ่ายผ่านเกณฑ์ความแม่นยำสูง',
+                        'Lighting passed studio-grade tolerance.'
+                      )
+                    : t(
+                        'พร้อมสำหรับการสแกนแสงธรรมชาติหรือเลือกเฉด Monk Scale',
+                        'Awaiting natural daylight capture or Monk Scale selection.'
+                      )}
                 </p>
               </div>
             )}
@@ -468,7 +479,9 @@ export function Analyze() {
           <div className="chiseled-glass rounded-3xl p-6 sm:p-7 space-y-6 shadow-studio">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-pearl-200">
               <div className="flex items-center gap-2">
-                <span className={`h-2.5 w-2.5 rounded-full ${isStandby ? 'bg-amber-400' : 'bg-emerald-500'} animate-pulse`} />
+                <span
+                  className={`h-2.5 w-2.5 rounded-full ${isStandby ? 'bg-amber-400' : 'bg-emerald-500'} animate-pulse`}
+                />
                 <h3 className="font-serif font-bold text-base text-obsidian-900 tracking-tight">
                   {t('บันทึกการวิเคราะห์มาตรวิทยา (Live Dossier)', 'Live Colorimetry Dossier')}
                 </h3>
@@ -487,7 +500,7 @@ export function Analyze() {
                   {t('ความสว่าง L*', 'Lightness L*')}
                 </div>
                 <div className="font-mono-telemetry text-base font-bold text-obsidian-900">
-                  {isStandby ? 'STANDBY' : (liveAnalysis?.skinLab.L.toFixed(1) || '—')}
+                  {isStandby ? 'STANDBY' : liveAnalysis?.skinLab.L.toFixed(1) || '—'}
                 </div>
               </div>
               <div className="rounded-2xl border border-pearl-200 bg-white/60 p-3 space-y-1">
@@ -495,7 +508,11 @@ export function Analyze() {
                   {t('องศา Typology ITA°', 'ITA Angle')}
                 </div>
                 <div className="font-mono-telemetry text-base font-bold text-obsidian-900">
-                  {isStandby ? 'STANDBY' : (liveAnalysis?.itaAngle != null ? `${liveAnalysis.itaAngle > 0 ? '+' : ''}${liveAnalysis.itaAngle.toFixed(1)}°` : '—')}
+                  {isStandby
+                    ? 'STANDBY'
+                    : liveAnalysis?.itaAngle != null
+                      ? `${liveAnalysis.itaAngle > 0 ? '+' : ''}${liveAnalysis.itaAngle.toFixed(1)}°`
+                      : '—'}
                 </div>
               </div>
               <div className="rounded-2xl border border-pearl-200 bg-white/60 p-3 space-y-1">
@@ -503,7 +520,11 @@ export function Analyze() {
                   {t('ความมั่นใจ', 'Confidence')}
                 </div>
                 <div className="font-mono-telemetry text-base font-bold text-emerald-600">
-                  {isStandby ? 'STANDBY' : (liveAnalysis?.confidence ? liveAnalysis.confidence.toUpperCase() : 'CALIBRATED')}
+                  {isStandby
+                    ? 'STANDBY'
+                    : liveAnalysis?.confidence
+                      ? liveAnalysis.confidence.toUpperCase()
+                      : 'CALIBRATED'}
                 </div>
               </div>
             </div>

@@ -23,8 +23,20 @@ export function ColorPaletteDisplay({ undertone, palette }: Props): JSX.Element 
   };
 
   const categories = [
-    { key: 'lip' as const, titleTh: 'ลิปสติก', titleEn: 'Lipstick', icon: 'palette' as const, tag: 'Lip Shades' },
-    { key: 'blush' as const, titleTh: 'บลัชออน', titleEn: 'Blush', icon: 'sparkles' as const, tag: 'Cheek Colors' },
+    {
+      key: 'lip' as const,
+      titleTh: 'ลิปสติก',
+      titleEn: 'Lipstick',
+      icon: 'palette' as const,
+      tag: 'Lip Shades',
+    },
+    {
+      key: 'blush' as const,
+      titleTh: 'บลัชออน',
+      titleEn: 'Blush',
+      icon: 'sparkles' as const,
+      tag: 'Cheek Colors',
+    },
     {
       key: 'eyeshadow' as const,
       titleTh: 'อายแชโดว์',
@@ -108,7 +120,9 @@ export function ColorPaletteDisplay({ undertone, palette }: Props): JSX.Element 
               <div className="space-y-3">
                 <div className="text-xs font-semibold text-emerald-700 flex items-center gap-1.5 font-mono-telemetry">
                   <StudioIcon name="check" className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>{t('เฉดสีที่ขับผิวให้เปล่งประกาย (Harmonious Accents)', 'Harmonious Accents')}</span>
+                  <span>
+                    {t('เฉดสีที่ขับผิวให้เปล่งประกาย (Harmonious Accents)', 'Harmonious Accents')}
+                  </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                   {group.recommended.map((item: ColorSwatch) => (
@@ -125,7 +139,9 @@ export function ColorPaletteDisplay({ undertone, palette }: Props): JSX.Element 
                       <div className="mt-2.5 text-xs font-serif font-bold text-obsidian-900 truncate">
                         {t(item.nameTh, item.nameEn)}
                       </div>
-                      <div className="text-[10px] text-obsidian-400 font-mono-telemetry">{item.hex}</div>
+                      <div className="text-[10px] text-obsidian-400 font-mono-telemetry">
+                        {item.hex}
+                      </div>
 
                       {copiedHex === item.hex && (
                         <span className="absolute top-2 right-2 rounded-full bg-obsidian-900 px-2 py-0.5 text-[9px] font-bold text-white shadow-md">
@@ -158,7 +174,9 @@ export function ColorPaletteDisplay({ undertone, palette }: Props): JSX.Element 
                         <div className="mt-2 text-xs font-serif font-medium text-obsidian-700 truncate">
                           {t(item.nameTh, item.nameEn)}
                         </div>
-                        <div className="text-[10px] text-obsidian-400 font-mono-telemetry">{item.hex}</div>
+                        <div className="text-[10px] text-obsidian-400 font-mono-telemetry">
+                          {item.hex}
+                        </div>
                       </button>
                     ))}
                   </div>

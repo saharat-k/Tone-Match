@@ -101,7 +101,9 @@ export async function exportBeautyPassportToPng(
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '700 32px "Cormorant Garamond", serif';
   ctx.fillText(
-    lang === 'th' ? `อันเดอร์โทน: ${analysis.undertone.toUpperCase()}` : `UNDERTONE: ${analysis.undertone.toUpperCase()}`,
+    lang === 'th'
+      ? `อันเดอร์โทน: ${analysis.undertone.toUpperCase()}`
+      : `UNDERTONE: ${analysis.undertone.toUpperCase()}`,
     540,
     880
   );
@@ -129,8 +131,16 @@ export async function exportBeautyPassportToPng(
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '500 26px "Geist Mono", monospace';
   ctx.fillText(`L* (Lightness) : ${analysis.skinLab.L.toFixed(2)}`, 200, 1125);
-  ctx.fillText(`a* (Red/Green) : ${analysis.skinLab.a > 0 ? '+' : ''}${analysis.skinLab.a.toFixed(2)}`, 200, 1175);
-  ctx.fillText(`b* (Blue/Yellow): ${analysis.skinLab.b > 0 ? '+' : ''}${analysis.skinLab.b.toFixed(2)}`, 200, 1225);
+  ctx.fillText(
+    `a* (Red/Green) : ${analysis.skinLab.a > 0 ? '+' : ''}${analysis.skinLab.a.toFixed(2)}`,
+    200,
+    1175
+  );
+  ctx.fillText(
+    `b* (Blue/Yellow): ${analysis.skinLab.b > 0 ? '+' : ''}${analysis.skinLab.b.toFixed(2)}`,
+    200,
+    1225
+  );
 
   // 7. Top Matched Foundation Section
   if (topMatch) {
@@ -163,7 +173,11 @@ export async function exportBeautyPassportToPng(
 
     ctx.fillStyle = '#10B981';
     ctx.font = '600 20px "Geist Mono", monospace';
-    ctx.fillText(`ΔE₀₀ Perception Diff: ${topMatch.deltaE.toFixed(2)} (Imperceptible Match)`, 320, 1515);
+    ctx.fillText(
+      `ΔE₀₀ Perception Diff: ${topMatch.deltaE.toFixed(2)} (Imperceptible Match)`,
+      320,
+      1515
+    );
   }
 
   // 8. Footer Privacy Guarantee

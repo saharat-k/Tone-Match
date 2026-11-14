@@ -27,7 +27,11 @@ export function SpectralScanOverlay({
       )}
 
       {/* SVG Canvas for Landmarks & Coordinate Net */}
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+      >
         {landmarks && landmarks.length > 0 && (
           <g className="landmarks-layer opacity-60">
             {landmarks.map((pt, i) => (

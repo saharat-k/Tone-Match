@@ -114,9 +114,7 @@ export function MaterialSwatchPlate({
             {label}
           </span>
           {sublabel && (
-            <span className="block text-[11px] text-obsidian-500 font-normal">
-              {sublabel}
-            </span>
+            <span className="block text-[11px] text-obsidian-500 font-normal">{sublabel}</span>
           )}
         </div>
         {selected && (
@@ -127,9 +125,7 @@ export function MaterialSwatchPlate({
       </div>
 
       {/* Tactile Material Swatch Visual */}
-      <div className="w-full mt-auto">
-        {renderMaterialPlate()}
-      </div>
+      <div className="w-full mt-auto">{renderMaterialPlate()}</div>
     </button>
   );
 }

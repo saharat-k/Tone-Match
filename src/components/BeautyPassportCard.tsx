@@ -148,13 +148,15 @@ export function BeautyPassportCard({
           <div>
             <div className="text-[10px] text-white/50">a* (Red/Green)</div>
             <div className="text-sm font-bold text-white">
-              {analysis.skinLab.a > 0 ? '+' : ''}{analysis.skinLab.a.toFixed(1)}
+              {analysis.skinLab.a > 0 ? '+' : ''}
+              {analysis.skinLab.a.toFixed(1)}
             </div>
           </div>
           <div>
             <div className="text-[10px] text-white/50">b* (Yellow/Blue)</div>
             <div className="text-sm font-bold text-white">
-              {analysis.skinLab.b > 0 ? '+' : ''}{analysis.skinLab.b.toFixed(1)}
+              {analysis.skinLab.b > 0 ? '+' : ''}
+              {analysis.skinLab.b.toFixed(1)}
             </div>
           </div>
         </div>

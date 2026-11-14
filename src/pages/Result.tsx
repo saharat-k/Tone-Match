@@ -194,7 +194,9 @@ Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${to
             onClick={() => setEnableFluid(!enableFluid)}
             className="inline-flex items-center gap-1.5 rounded-full border border-obsidian-200 bg-white/80 px-3 py-1 text-[11px] font-mono-telemetry font-semibold text-obsidian-700 hover:text-obsidian-900 shadow-2xs transition cursor-pointer"
           >
-            <span className={`h-2 w-2 rounded-full ${enableFluid ? 'bg-emerald-500' : 'bg-obsidian-400'}`} />
+            <span
+              className={`h-2 w-2 rounded-full ${enableFluid ? 'bg-emerald-500' : 'bg-obsidian-400'}`}
+            />
             <span>{enableFluid ? 'Living Fluid: ON' : 'Living Fluid: OFF'}</span>
           </button>
         </div>
@@ -206,7 +208,9 @@ Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${to
             className="inline-flex items-center gap-1.5 rounded-full border border-obsidian-200 bg-white px-4 py-2 text-xs font-semibold text-obsidian-900 shadow-2xs hover:border-obsidian-900 transition cursor-pointer active:scale-95"
           >
             <StudioIcon name="copy" className="w-3.5 h-3.5" />
-            <span>{copyFeedback ? t('คัดลอกแล้ว! ✓', 'Copied! ✓') : t('คัดลอกสรุปผล', 'Copy Summary')}</span>
+            <span>
+              {copyFeedback ? t('คัดลอกแล้ว! ✓', 'Copied! ✓') : t('คัดลอกสรุปผล', 'Copy Summary')}
+            </span>
           </button>
           <button
             type="button"
