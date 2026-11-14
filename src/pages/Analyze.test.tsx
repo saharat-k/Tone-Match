@@ -20,6 +20,8 @@ describe('Analyze Guided Atelier Stepper', () => {
     expect(html).toContain('animate-atelier-step');
     expect(html).toContain('pb-28');
     expect(html).toContain('STANDBY');
+    expect(html).toContain('aria-current="step"');
+    expect(html.match(/aria-current="step"/g)).toHaveLength(1);
     expect(html).not.toContain('bg-obsidian-950');
     expect(html).not.toContain('btn-atelier-ready-pulse');
   });

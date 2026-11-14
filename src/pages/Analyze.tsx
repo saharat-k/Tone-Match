@@ -330,6 +330,7 @@ export function Analyze() {
               <button
                 key={s.id}
                 type="button"
+                aria-current={active ? 'step' : undefined}
                 onClick={() => handleStepClick(s.id)}
                 className={`relative flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   active
