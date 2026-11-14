@@ -103,7 +103,7 @@ export function MaterialSwatchPlate({
       aria-pressed={selected}
       className={`swatch-plate group relative flex flex-col justify-between rounded-xl p-3 text-left transition-all duration-200 cursor-pointer ${
         selected
-          ? 'border-2 border-obsidian-900 bg-white shadow-studio scale-[1.02]'
+          ? 'animate-swatch-pop border-2 border-obsidian-900 bg-white shadow-studio'
           : 'border border-obsidian-200/80 bg-white/70 hover:border-obsidian-400 hover:bg-white shadow-2xs'
       }`}
     >

@@ -18,7 +18,7 @@ describe('MaterialSwatchPlate component', () => {
     expect(html).toContain('swatch-plate');
   });
 
-  it('renders active selected state attributes', () => {
+  it('renders active selected state attributes with swatch pop feedback', () => {
     const html = renderToString(
       <MaterialSwatchPlate
         type="silver"
@@ -29,6 +29,7 @@ describe('MaterialSwatchPlate component', () => {
     );
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain('border-obsidian-900');
+    expect(html).toContain('animate-swatch-pop');
   });
 
   it('renders correctly for different material types', () => {

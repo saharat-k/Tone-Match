@@ -40,7 +40,7 @@ export function MonkScalePicker({ selectedLevel, onSelect, title, compact = fals
               aria-pressed={selected}
               className={`group relative rounded-2xl p-2 text-center transition-all duration-200 cursor-pointer ${
                 selected
-                  ? 'border-2 border-obsidian-900 ring-2 ring-rose-quartz-300 bg-white shadow-studio scale-[1.03]'
+                  ? 'animate-swatch-pop border-2 border-obsidian-900 ring-2 ring-rose-quartz-300 bg-white shadow-studio'
                   : 'border border-obsidian-200 bg-white/85 hover:border-obsidian-700 hover:bg-white'
               }`}
             >
@@ -50,7 +50,7 @@ export function MonkScalePicker({ selectedLevel, onSelect, title, compact = fals
                 </span>
               )}
               <div
-                className="h-11 w-full rounded-xl border border-black/10 shadow-2xs transition-transform duration-200 group-hover:scale-98"
+                className="h-11 w-full rounded-xl border border-black/10 shadow-2xs transition-transform duration-200 group-hover:scale-[0.98]"
                 style={{ backgroundColor: m.hex }}
               />
               <div className="mt-1.5 text-xs font-bold text-obsidian-900 whitespace-nowrap">

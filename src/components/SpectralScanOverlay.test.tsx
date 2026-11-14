@@ -16,11 +16,12 @@ describe('SpectralScanOverlay component', () => {
     { x: 0.6, y: 0.4 },
   ];
 
-  it('renders scanline container when isScanning is true', () => {
+  it('renders scanline container with vertical spectral sweep animation when isScanning is true', () => {
     const html = renderToString(
       <SpectralScanOverlay landmarks={mockLandmarks} rois={mockRois} isScanning={true} />
     );
     expect(html).toContain('spectral-scanline');
+    expect(html).toContain('animate-spectral-sweep');
   });
 
   it('renders optical ROI crosshairs for each sampled zone', () => {

@@ -23,7 +23,7 @@ export function SpectralScanOverlay({
     <div className="spectral-overlay pointer-events-none absolute inset-0 overflow-hidden">
       {/* Animated Spectral Scanline */}
       {isScanning && (
-        <div className="spectral-scanline absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_15px_rgba(52,211,153,0.8)] animate-pulse" />
+        <div className="spectral-scanline animate-spectral-sweep absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_16px_rgba(52,211,153,0.9)]" />
       )}
 
       {/* SVG Canvas for Landmarks & Coordinate Net */}
