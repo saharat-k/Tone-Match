@@ -47,13 +47,18 @@
   --color-sage-800: #1f3629;
 
   /* High-Contrast Obsidian / Graphite Ink */
+  --color-obsidian-950: #0c0c0e;
   --color-obsidian-900: #18181b;
+  --color-obsidian-850: #1f1f23;
   --color-obsidian-800: #27272a;
   --color-obsidian-700: #3f3f46;
+  --color-obsidian-600: #52525b;
   --color-obsidian-500: #71717a;
   --color-obsidian-400: #a1a1aa;
+  --color-obsidian-300: #d4d4d8;
   --color-obsidian-200: #e4e4e7;
   --color-obsidian-100: #f4f4f5;
+  --color-obsidian-50: #fafafa;
 
   /* Legacy aliases for backwards compatibility */
   --color-herb-50: var(--color-sage-50);
@@ -173,6 +178,162 @@ h4,
   box-shadow:
     0 20px 45px -10px rgba(212, 122, 114, 0.12),
     0 8px 18px -4px rgba(24, 24, 27, 0.04);
+}
+
+/* Signature High-Contrast Atelier Primary CTA */
+.btn-atelier-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: #18181b;
+  color: #ffffff;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  box-shadow:
+    0 10px 26px -6px rgba(12, 12, 14, 0.28),
+    0 2px 6px -1px rgba(12, 12, 14, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-atelier-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(223, 194, 133, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  animation: atelier-shimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-atelier-primary:hover:not(:disabled) {
+  background-color: #27272a;
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 32px -6px rgba(12, 12, 14, 0.34),
+    0 4px 12px -2px rgba(197, 160, 89, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+.btn-atelier-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-atelier-ready-pulse {
+  animation: atelier-aura-pulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Haute Optical Studio Keyframes & Utilities */
+@keyframes atelier-shimmer {
+  0%,
+  35% {
+    transform: translateX(-180%) skewX(-20deg);
+  }
+  70%,
+  100% {
+    transform: translateX(340%) skewX(-20deg);
+  }
+}
+
+@keyframes atelier-aura-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 26px -6px rgba(12, 12, 14, 0.28),
+      0 0 0 0 rgba(197, 160, 89, 0.36);
+  }
+  50% {
+    box-shadow:
+      0 14px 32px -4px rgba(12, 12, 14, 0.34),
+      0 0 0 8px rgba(197, 160, 89, 0);
+  }
+}
+
+@keyframes atelier-step-enter {
+  from {
+    opacity: 0.2;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spectral-sweep {
+  0% {
+    top: 4%;
+    opacity: 0.5;
+  }
+  50% {
+    top: 92%;
+    opacity: 1;
+  }
+  100% {
+    top: 4%;
+    opacity: 0.5;
+  }
+}
+
+@keyframes reticle-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    transform: scale(1.025);
+    border-color: rgba(197, 160, 89, 0.65);
+  }
+}
+
+@keyframes swatch-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes orbital-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(16px, -12px) scale(1.06);
+  }
+}
+
+.animate-atelier-step {
+  animation: atelier-step-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-spectral-sweep {
+  animation: spectral-sweep 2.2s ease-in-out infinite;
+}
+
+.animate-reticle-breathe {
+  animation: reticle-breathe 3s ease-in-out infinite;
+}
+
+.animate-swatch-pop {
+  animation: swatch-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-orbital-drift {
+  animation: orbital-drift 11s ease-in-out infinite;
 }
 
 /* Accessibility & Reduced Motion Support */
