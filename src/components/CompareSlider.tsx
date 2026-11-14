@@ -76,6 +76,14 @@ export function CompareSlider({
         className="absolute inset-0 flex flex-col justify-end p-4 transition-colors"
         style={{ backgroundColor: rightColor }}
       >
+        {/* Velvety Emulsion Foundation Texture Pattern */}
+        <div
+          className="absolute inset-0 opacity-15 pointer-events-none mix-blend-soft-light"
+          style={{
+            backgroundImage: `radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4) 1px, transparent 1px)`,
+            backgroundSize: '12px 12px',
+          }}
+        />
         <span className="self-end rounded-full bg-black/40 px-3 py-1 text-[11px] font-medium tracking-wide text-white backdrop-blur-md">
           {rightLabel}
         </span>
@@ -89,6 +97,14 @@ export function CompareSlider({
           clipPath: `inset(0 ${100 - position}% 0 0)`,
         }}
       >
+        {/* Macro Skin Texture Simulation Layer */}
+        <div
+          className="macro-skin-texture absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay"
+          style={{
+            backgroundImage: `radial-gradient(circle at 50% 50%, rgba(0,0,0,0.3) 1px, transparent 1px)`,
+            backgroundSize: '8px 8px',
+          }}
+        />
         <span className="self-start rounded-full bg-black/40 px-3 py-1 text-[11px] font-medium tracking-wide text-white backdrop-blur-md">
           {leftLabel}
         </span>
