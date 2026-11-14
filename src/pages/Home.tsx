@@ -34,41 +34,47 @@ export function Home(): JSX.Element {
         )}
 
         {/* Ambient Studio Lighting Highlights */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-rose-quartz-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute -left-20 -bottom-20 h-80 w-80 rounded-full bg-sage-100/50 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-rose-quartz-200/45 blur-3xl animate-orbital-drift" />
+        <div className="pointer-events-none absolute -left-20 -bottom-20 h-80 w-80 rounded-full bg-sage-100/55 blur-3xl animate-orbital-drift" />
 
-        <div className="relative z-10 max-w-3xl mx-auto text-center space-y-8">
-          {/* Status Badges & Living Fluid Controller */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <div className="inline-flex items-center gap-2 rounded-full chiseled-glass px-4 py-1.5 text-xs font-semibold text-obsidian-800 shadow-2xs">
-              <StudioIcon name="shield" className="w-3.5 h-3.5 text-emerald-600" />
-              <span>
-                {t(
-                  'ประมวลผลบนเครื่องของคุณ 100% — ปลอดภัย ไร้การอัปโหลดภาพ',
-                  '100% In-Browser Privacy — Zero Image Server Upload'
-                )}
-              </span>
-            </div>
+        {/* Discreet Corner Fluid Toggle */}
+        <div className="relative z-10 flex items-center justify-end sm:justify-between mb-4 sm:mb-0">
+          <div className="hidden sm:inline-flex items-center gap-2 rounded-full chiseled-glass px-4 py-1.5 text-xs font-medium text-obsidian-800 shadow-2xs">
+            <StudioIcon name="shield" className="w-3.5 h-3.5 text-emerald-600" />
+            <span>
+              {t(
+                'ประมวลผลบนเครื่องของคุณ 100% — ไร้การอัปโหลดภาพ',
+                '100% In-Browser Privacy — Zero Server Upload'
+              )}
+            </span>
+          </div>
 
-            <button
-              type="button"
-              onClick={() => setEnableFluid(!enableFluid)}
-              className="inline-flex items-center gap-1.5 rounded-full chiseled-glass px-3.5 py-1 text-[11px] font-mono-telemetry text-obsidian-700 hover:text-obsidian-900 transition cursor-pointer"
-              title="Toggle Living Fluid Dynamics"
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${enableFluid ? 'bg-emerald-500' : 'bg-obsidian-400'}`}
-              />
-              <span>
-                {enableFluid
-                  ? t('Living Fluid: เปิด', 'Living Fluid: ON')
-                  : t('Living Fluid: ปิด', 'Living Fluid: OFF')}
-              </span>
-            </button>
+          <button
+            type="button"
+            onClick={() => setEnableFluid(!enableFluid)}
+            className="inline-flex items-center gap-1.5 rounded-full chiseled-glass px-3 py-1 text-[11px] font-mono-telemetry text-obsidian-600 hover:text-obsidian-900 transition cursor-pointer"
+            title="Toggle Living Fluid Dynamics"
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${enableFluid ? 'bg-emerald-500' : 'bg-obsidian-400'}`}
+            />
+            <span>
+              {enableFluid ? t('Fluid: เปิด', 'Fluid: ON') : t('Fluid: ปิด', 'Fluid: OFF')}
+            </span>
+          </button>
+        </div>
+
+        <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6 sm:mt-6">
+          {/* Mobile Privacy Badge */}
+          <div className="inline-flex sm:hidden items-center gap-2 rounded-full chiseled-glass px-3.5 py-1 text-[11px] font-medium text-obsidian-800 shadow-2xs">
+            <StudioIcon name="shield" className="w-3.5 h-3.5 text-emerald-600" />
+            <span>
+              {t('ปลอดภัยบนเครื่อง 100%', '100% In-Browser Privacy')}
+            </span>
           </div>
 
           {/* Floating Frosted Glass Hero Card */}
-          <div className="glass-card rounded-3xl p-7 sm:p-12 space-y-6 shadow-glass-float">
+          <div className="glass-card animate-atelier-step rounded-3xl p-7 sm:p-12 space-y-7 shadow-glass-float">
             <div className="space-y-4">
               <div className="flex items-center justify-center gap-2 text-obsidian-600 font-serif italic text-sm">
                 <span>Atelier de Colorimétrie</span>
@@ -89,21 +95,21 @@ export function Home(): JSX.Element {
               </p>
             </div>
 
-            {/* High-Impact CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
+            {/* Clear Primary CTA Spotlight + Subdued Secondary Option */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
               <Link
                 to="/analyze"
-                className="group relative inline-flex items-center gap-2.5 rounded-full bg-obsidian-950 px-8 py-3.5 text-xs tracking-wide font-semibold text-white shadow-studio transition-all duration-200 hover:bg-obsidian-800 hover:shadow-studio-hover active:scale-98 cursor-pointer"
+                className="btn-atelier-primary btn-atelier-ready-pulse group w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-full px-9 py-4 text-sm font-semibold tracking-wide cursor-pointer"
               >
                 <StudioIcon name="sparkles" className="w-4 h-4 text-atelier-gold" />
                 <span>{t('เริ่มการวิเคราะห์สีผิว', 'Start Shade Analysis')}</span>
               </Link>
               <Link
                 to="/analyze?mode=manual"
-                className="inline-flex items-center gap-2 rounded-full border border-obsidian-200/90 bg-white/95 px-6 py-3.5 text-xs font-semibold text-obsidian-900 shadow-xs transition-all duration-200 hover:border-obsidian-900 hover:bg-pearl-50 active:scale-98 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-obsidian-200 bg-white/80 px-5 py-3 text-xs font-medium text-obsidian-700 transition-all duration-200 hover:border-obsidian-900 hover:text-obsidian-950 hover:bg-white active:scale-[0.98] cursor-pointer"
               >
-                <StudioIcon name="palette" className="w-4 h-4 text-obsidian-700" />
-                <span>{t('เลือกเฉดผิวเองจาก Monk Scale', 'Manual Monk Picker')}</span>
+                <StudioIcon name="palette" className="w-3.5 h-3.5 text-obsidian-600" />
+                <span>{t('หรือเลือกเฉดผิวจาก Monk Scale', 'Or pick Monk Scale manually')}</span>
               </Link>
             </div>
 
@@ -171,12 +177,12 @@ export function Home(): JSX.Element {
                 onClick={() => setActiveMonk(m.level)}
                 className={`group relative rounded-2xl p-2.5 text-center transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? 'border-2 border-obsidian-900 bg-white shadow-studio scale-105'
+                    ? 'animate-swatch-pop border-2 border-obsidian-900 bg-white shadow-studio'
                     : 'border border-obsidian-200/80 bg-white/85 hover:border-obsidian-400 hover:bg-white'
                 }`}
               >
                 <div
-                  className="h-14 sm:h-16 w-full rounded-xl border border-black/10 shadow-2xs transition-transform duration-200 group-hover:scale-98"
+                  className="h-14 sm:h-16 w-full rounded-xl border border-black/10 shadow-2xs transition-transform duration-200 group-hover:scale-[0.98]"
                   style={{ backgroundColor: m.hex }}
                 />
                 <div className="mt-2 text-xs font-mono-telemetry font-bold text-obsidian-900">
@@ -266,7 +272,7 @@ export function Home(): JSX.Element {
         <div className="pt-2">
           <Link
             to="/analyze"
-            className="inline-flex items-center gap-2.5 rounded-full bg-obsidian-950 px-8 py-3.5 text-xs tracking-wide font-semibold text-white shadow-studio hover:bg-obsidian-850 hover:shadow-studio-hover transition-all duration-200 active:scale-98 cursor-pointer"
+            className="btn-atelier-primary inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-xs tracking-wide font-semibold cursor-pointer"
           >
             <StudioIcon name="sparkles" className="w-4 h-4 text-atelier-gold" />
             <span>{t('เข้าสู่สตูดิโอวิเคราะห์สีผิว', 'Enter Shade Studio')}</span>
