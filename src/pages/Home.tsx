@@ -58,9 +58,7 @@ export function Home(): JSX.Element {
             <span
               className={`h-2 w-2 rounded-full ${enableFluid ? 'bg-emerald-500' : 'bg-obsidian-400'}`}
             />
-            <span>
-              {enableFluid ? t('Fluid: เปิด', 'Fluid: ON') : t('Fluid: ปิด', 'Fluid: OFF')}
-            </span>
+            <span>{enableFluid ? t('Fluid: เปิด', 'Fluid: ON') : t('Fluid: ปิด', 'Fluid: OFF')}</span>
           </button>
         </div>
 
@@ -68,9 +66,7 @@ export function Home(): JSX.Element {
           {/* Mobile Privacy Badge */}
           <div className="inline-flex sm:hidden items-center gap-2 rounded-full chiseled-glass px-3.5 py-1 text-[11px] font-medium text-obsidian-800 shadow-2xs">
             <StudioIcon name="shield" className="w-3.5 h-3.5 text-emerald-600" />
-            <span>
-              {t('ปลอดภัยบนเครื่อง 100%', '100% In-Browser Privacy')}
-            </span>
+            <span>{t('ปลอดภัยบนเครื่อง 100%', '100% In-Browser Privacy')}</span>
           </div>
 
           {/* Floating Frosted Glass Hero Card */}

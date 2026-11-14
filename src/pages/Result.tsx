@@ -100,7 +100,7 @@ export function Result() {
         <div className="pt-2">
           <Link
             to="/analyze"
-            className="inline-flex items-center gap-2 rounded-full bg-obsidian-950 px-7 py-3 text-xs tracking-wide font-semibold text-white shadow-studio hover:bg-obsidian-850 hover:shadow-studio-hover transition active:scale-98 cursor-pointer"
+            className="btn-atelier-primary btn-atelier-ready-pulse inline-flex items-center gap-2 rounded-full px-7 py-3 text-xs tracking-wide font-semibold cursor-pointer"
           >
             <StudioIcon name="sparkles" className="w-4 h-4 text-atelier-gold" />
             <span>{t('ไปห้องวิเคราะห์สีผิว', 'Go to Shade Studio')}</span>

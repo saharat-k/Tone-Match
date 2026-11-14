@@ -86,9 +86,7 @@ export function CameraCapture({
       <div className="rounded-2xl border border-pearl-200 bg-pearl-50/80 p-4 text-xs text-obsidian-800 space-y-2">
         <div className="flex items-center gap-2 font-serif font-bold text-sm text-obsidian-900">
           <StudioIcon name="lux" className="w-4 h-4 text-atelier-gold" />
-          <span>
-            {t('แสงที่แนะนำสำหรับความแม่นยำสูงสุด', 'Recommended Daylight Setup')}
-          </span>
+          <span>{t('แสงที่แนะนำสำหรับความแม่นยำสูงสุด', 'Recommended Daylight Setup')}</span>
         </div>
         <div className="grid sm:grid-cols-2 gap-2.5 text-[12px] text-obsidian-700">
           <div className="flex items-start gap-2">

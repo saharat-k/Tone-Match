@@ -43,12 +43,7 @@ export function Analyze() {
   const [promptStep1Action, setPromptStep1Action] = useState(false);
 
   const [quizAnswers, setQuizAnswers] = useState<QuizAnswer[]>([0, 0, 0, 0]);
-  const [touchedQuestions, setTouchedQuestions] = useState<boolean[]>([
-    false,
-    false,
-    false,
-    false,
-  ]);
+  const [touchedQuestions, setTouchedQuestions] = useState<boolean[]>([false, false, false, false]);
 
   // Live Dossier State
   const [liveAnalysis, setLiveAnalysis] = useState<AnalysisOutput | null>(null);
@@ -443,10 +438,7 @@ export function Analyze() {
                       onClick={() => setUseManualMode(true)}
                       className="font-bold underline cursor-pointer text-obsidian-900"
                     >
-                      {t(
-                        'สลับไปเลือกเฉดสีผิวเองจาก Monk Scale',
-                        'Switch to Manual Monk Scale Picker'
-                      )}
+                      {t('สลับไปเลือกเฉดสีผิวเองจาก Monk Scale', 'Switch to Manual Monk Scale Picker')}
                     </button>
                   </div>
                 )}
@@ -589,7 +581,9 @@ export function Analyze() {
                     {t('ความมั่นใจ', 'Confidence')}
                   </div>
                   <div className="font-mono-telemetry text-base font-bold text-emerald-700">
-                    {liveAnalysis?.confidence ? liveAnalysis.confidence.toUpperCase() : 'CALIBRATED'}
+                    {liveAnalysis?.confidence
+                      ? liveAnalysis.confidence.toUpperCase()
+                      : 'CALIBRATED'}
                   </div>
                 </div>
               </div>

@@ -63,7 +63,7 @@ export function BeautyPassportCard({
   };
 
   return (
-    <div className="beauty-passport-card relative max-w-xl mx-auto w-full group perspective-1000">
+    <div className="beauty-passport-card animate-atelier-step relative max-w-xl mx-auto w-full group perspective-1000">
       {/* 3D Tilted Card Body */}
       <div
         onMouseMove={handleMouseMove}
