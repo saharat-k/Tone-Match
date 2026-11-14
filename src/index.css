@@ -2,7 +2,20 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Outfit', 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cormorant Garamond', 'Outfit', 'Noto Sans Thai', serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Haute Parfumerie & Precision Optical Studio Palette */
+  --color-atelier-obsidian: #0c0c0e;
+  --color-atelier-graphite: #18181b;
+  --color-atelier-stone: #27272a;
+  --color-atelier-alabaster: #faf9f6;
+  --color-atelier-parchment: #f4f1ea;
+  --color-atelier-gold: #c5a059;
+  --color-atelier-gold-light: #dfc285;
+  --color-atelier-silver: #d1d5db;
+  --color-atelier-emerald: #10b981;
 
   /* Luminous Pearl & Studio Canvas */
   --color-canvas: #fcfcfd;
@@ -80,12 +93,50 @@ h4,
   font-family: var(--font-display);
 }
 
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-mono-telemetry {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
 /* Glassmorphism surfaces */
 .glass-surface {
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.chiseled-glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.02),
+    0 20px 40px -15px rgba(12, 12, 14, 0.05),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.chiseled-glass-dark {
+  background: rgba(18, 18, 22, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 40px -15px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.luxury-foil-gold {
+  background: linear-gradient(135deg, #dfc285 0%, #c5a059 50%, #9e7a35 100%);
+}
+
+.luxury-foil-silver {
+  background: linear-gradient(135deg, #f9fafb 0%, #d1d5db 50%, #9ca3af 100%);
 }
 
 .glass-card {

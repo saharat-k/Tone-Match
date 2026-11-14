@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { StudioIcon } from './icons/StudioIcons';
 
 interface Props {
   children: ReactNode;
@@ -28,25 +29,30 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       if (this.props.fallback) return this.props.fallback;
       return (
-        <div className="max-w-xl mx-auto my-8 rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center space-y-4 text-rose-950">
-          <h2 className="text-lg font-bold">เกิดข้อผิดพลาดในการแสดงผล (Application Error)</h2>
-          <p className="text-xs text-rose-800">
+        <div className="max-w-xl mx-auto my-12 rounded-2xl border border-rose-quartz-200 bg-white/90 p-8 text-center space-y-4 shadow-studio backdrop-blur-xl">
+          <div className="mx-auto w-12 h-12 rounded-full bg-rose-quartz-100 flex items-center justify-center text-rose-quartz-700">
+            <StudioIcon name="shield" className="w-6 h-6" />
+          </div>
+          <h2 className="text-xl font-serif font-bold text-obsidian-900 tracking-tight">
+            เกิดข้อผิดพลาดในการแสดงผล / Studio Display Error
+          </h2>
+          <p className="text-xs text-obsidian-500 font-mono-telemetry max-w-md mx-auto">
             {this.state.error?.message ||
-              'MediaPipe WASM or Rendering Pipeline encountered an issue.'}
+              'The client-side rendering pipeline encountered an unexpected issue.'}
           </p>
-          <div className="flex justify-center gap-3 pt-2">
+          <div className="flex justify-center gap-3 pt-3">
             <button
               type="button"
               onClick={() => this.setState({ hasError: false, error: null })}
-              className="rounded-xl bg-rose-900 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-800"
+              className="rounded-full bg-obsidian-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-obsidian-800 transition-colors shadow-sm"
             >
-              ลองใหม่อีกครั้ง (Retry)
+              ลองใหม่อีกครั้ง (Retry Studio)
             </button>
             <a
               href="#/analyze?mode=manual"
-              className="rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-900"
+              className="rounded-full border border-obsidian-200 bg-white px-5 py-2.5 text-xs font-semibold text-obsidian-800 hover:bg-pearl-100 transition-colors"
             >
-              เลือกเฉดผิวเอง (Manual Mode)
+              ปรับค่าเฉดผิวด้วยตนเอง (Manual Override)
             </a>
           </div>
         </div>
