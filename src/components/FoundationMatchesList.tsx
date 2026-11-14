@@ -118,11 +118,12 @@ export function FoundationMatchesList({
                     )}
                   </div>
                   <div className="font-display font-bold text-sm text-obsidian-900 truncate">
-                    {item.shade.product} —{' '}
+                    {item.shade.product} <span className="text-obsidian-400 font-normal">/</span>{' '}
                     <span className="text-rose-quartz-700">{item.shade.name}</span>
                   </div>
-                  <div className="text-[11px] font-mono text-obsidian-400">
-                    ΔE₀₀: {item.deltaE.toFixed(2)} • {item.shade.hex}
+                  <div className="text-[11px] font-mono text-obsidian-500">
+                    ΔE₀₀: {item.deltaE.toFixed(2)} <span className="text-pearl-300">/</span>{' '}
+                    {item.shade.hex}
                   </div>
                 </div>
 

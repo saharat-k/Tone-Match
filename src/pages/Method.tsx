@@ -10,8 +10,8 @@ export function Method(): JSX.Element {
       <div className="space-y-3">
         <div className="inline-flex items-center gap-2 rounded-full chiseled-glass px-4 py-1 text-xs font-semibold text-obsidian-800 shadow-2xs">
           <StudioIcon name="lux" className="w-3.5 h-3.5 text-atelier-gold" />
-          <span className="font-mono-telemetry uppercase tracking-wider text-[11px]">
-            Scientific Colorimetry & Vision Architecture
+          <span className="font-mono-telemetry tracking-wide text-[11px] text-obsidian-700">
+            Optical Metrology & Vision Architecture
           </span>
         </div>
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-obsidian-900 tracking-tight">

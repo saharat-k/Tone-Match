@@ -70,16 +70,18 @@ export function Home(): JSX.Element {
           {/* Floating Frosted Glass Hero Card */}
           <div className="glass-card rounded-3xl p-7 sm:p-12 space-y-6 shadow-glass-float">
             <div className="space-y-4">
-              <span className="font-mono-telemetry uppercase tracking-widest text-[11px] text-obsidian-500">
-                HAUTE COLORIMETRY ATELIER
-              </span>
-              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-obsidian-900 leading-[1.08]">
+              <div className="flex items-center justify-center gap-2 text-obsidian-600 font-serif italic text-sm">
+                <span>Atelier de Colorimétrie</span>
+                <span className="text-atelier-gold font-normal">/</span>
+                <span>Precision Optical Studio</span>
+              </div>
+              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-obsidian-950 leading-[1.06]">
                 {t(
                   'ค้นพบอันเดอร์โทนและเฉดรองพื้นที่แท้จริงของคุณ',
                   'Discover Your True Skin Undertone & Exact Shades'
                 )}
               </h1>
-              <p className="text-sm sm:text-base text-obsidian-700 leading-relaxed max-w-[62ch] mx-auto font-normal">
+              <p className="text-sm sm:text-base text-obsidian-700 leading-relaxed max-w-[60ch] mx-auto font-normal">
                 {t(
                   'สตูดิโอวิทยาศาสตร์สีผิวส่วนบุคคล ผสาน MediaPipe Face Landmarker, มาตรฐานสี CIELAB D65 และฐานข้อมูลรองพื้นจริงกว่า 6,779 เฉด พร้อมตัวกรองเคาน์เตอร์แบรนด์ในไทย',
                   'A private personal colorimetry studio. Powered by MediaPipe 478 face vision, CIELAB colorimetry, and 6,779+ real foundation shades with Thailand retail availability.'
@@ -91,35 +93,30 @@ export function Home(): JSX.Element {
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
               <Link
                 to="/analyze"
-                className="group relative inline-flex items-center gap-2.5 rounded-full bg-obsidian-900 px-8 py-3.5 text-xs uppercase tracking-wider font-semibold text-white shadow-studio transition-all duration-200 hover:bg-obsidian-800 hover:shadow-studio-hover active:scale-98 cursor-pointer"
+                className="group relative inline-flex items-center gap-2.5 rounded-full bg-obsidian-950 px-8 py-3.5 text-xs tracking-wide font-semibold text-white shadow-studio transition-all duration-200 hover:bg-obsidian-800 hover:shadow-studio-hover active:scale-98 cursor-pointer"
               >
                 <StudioIcon name="sparkles" className="w-4 h-4 text-atelier-gold" />
                 <span>{t('เริ่มการวิเคราะห์สีผิว', 'Start Shade Analysis')}</span>
-                <span className="transition-transform duration-200 group-hover:translate-x-1">
-                  →
-                </span>
               </Link>
               <Link
                 to="/analyze?mode=manual"
-                className="inline-flex items-center gap-2 rounded-full border border-obsidian-200 bg-white px-6 py-3.5 text-xs font-semibold text-obsidian-900 shadow-xs transition-all duration-200 hover:border-obsidian-900 hover:bg-pearl-50 active:scale-98 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-obsidian-200/90 bg-white/95 px-6 py-3.5 text-xs font-semibold text-obsidian-900 shadow-xs transition-all duration-200 hover:border-obsidian-900 hover:bg-pearl-50 active:scale-98 cursor-pointer"
               >
-                <StudioIcon name="palette" className="w-4 h-4" />
+                <StudioIcon name="palette" className="w-4 h-4 text-obsidian-700" />
                 <span>{t('เลือกเฉดผิวเองจาก Monk Scale', 'Manual Monk Picker')}</span>
               </Link>
             </div>
 
-            {/* Micro Stats Bar */}
-            <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-obsidian-500 border-t border-pearl-200/70 font-mono-telemetry">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-obsidian-900">6,779+</span>
+            {/* Micro Stats Bar with Hairline Dividers */}
+            <div className="flex flex-wrap items-center justify-center gap-6 pt-5 text-xs text-obsidian-600 border-t border-pearl-200/80 font-mono-telemetry">
+              <div className="flex items-center gap-2 pr-4 sm:border-r sm:border-pearl-300">
+                <span className="font-bold text-obsidian-950">6,779+</span>
                 <span>{t('เฉดสีรองพื้นจริง', 'Real Shades')}</span>
               </div>
-              <span>•</span>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-obsidian-900">10 Levels</span>
+              <div className="flex items-center gap-2 pr-4 sm:border-r sm:border-pearl-300">
+                <span className="font-bold text-obsidian-950">10 Levels</span>
                 <span>{t('Monk Skin Tone Scale', 'Monk Scale')}</span>
               </div>
-              <span>•</span>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-emerald-600">Client-Side AI</span>
                 <span>{t('ประมวลผลบนเครื่อง', 'Zero Server')}</span>
@@ -146,19 +143,20 @@ export function Home(): JSX.Element {
               )}
             </p>
           </div>
-          <div className="flex items-center gap-2.5 self-start sm:self-auto rounded-full border border-obsidian-200 bg-white px-4 py-1.5 text-xs shadow-2xs">
+          <div className="flex items-center gap-2.5 self-start sm:self-auto rounded-full border border-obsidian-200/80 bg-white/90 px-4 py-1.5 text-xs shadow-2xs backdrop-blur-md">
             <span
-              className="h-4 w-4 rounded-full border border-black/15 shadow-2xs"
+              className="h-3.5 w-3.5 rounded-full border border-black/15 shadow-2xs"
               style={{ backgroundColor: activeSkinHex }}
             />
             <span className="font-mono-telemetry font-bold text-obsidian-900">
               MST {activeMonk}
             </span>
+            <span className="text-obsidian-300 font-light">/</span>
             <Link
               to={`/analyze?mode=manual&mst=${activeMonk}`}
-              className="font-serif font-bold text-atelier-gold hover:underline whitespace-nowrap ml-1"
+              className="font-serif font-bold text-atelier-gold hover:text-obsidian-950 transition whitespace-nowrap"
             >
-              {t('ใช้เฉดนี้วิเคราะห์ →', 'Use shade →')}
+              {t('เลือกเฉดนี้วิเคราะห์', 'Analyze with this shade')}
             </Link>
           </div>
         </div>
@@ -268,11 +266,10 @@ export function Home(): JSX.Element {
         <div className="pt-2">
           <Link
             to="/analyze"
-            className="inline-flex items-center gap-2 rounded-full bg-obsidian-900 px-8 py-3.5 text-xs uppercase tracking-wider font-semibold text-white shadow-studio hover:bg-obsidian-800 transition-all duration-200 active:scale-98 cursor-pointer"
+            className="inline-flex items-center gap-2.5 rounded-full bg-obsidian-950 px-8 py-3.5 text-xs tracking-wide font-semibold text-white shadow-studio hover:bg-obsidian-850 hover:shadow-studio-hover transition-all duration-200 active:scale-98 cursor-pointer"
           >
             <StudioIcon name="sparkles" className="w-4 h-4 text-atelier-gold" />
             <span>{t('เข้าสู่สตูดิโอวิเคราะห์สีผิว', 'Enter Shade Studio')}</span>
-            <span>→</span>
           </Link>
         </div>
       </section>

@@ -105,9 +105,9 @@ export function Layout(): JSX.Element {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] text-obsidian-500">
             <span>Monk Skin Tone Scale (CC BY 4.0, Google)</span>
-            <span>•</span>
+            <span className="text-pearl-300">/</span>
             <span>The Pudding Foundation DB (MIT)</span>
-            <span>•</span>
+            <span className="text-pearl-300">/</span>
             <span className="text-emerald-700 font-semibold inline-flex items-center gap-1">
               <StudioIcon name="shield" className="w-3 h-3 text-emerald-600" />
               <span>100% Client-Side Privacy</span>

@@ -100,7 +100,7 @@ export function Result() {
         <div className="pt-2">
           <Link
             to="/analyze"
-            className="inline-flex items-center gap-2 rounded-full bg-obsidian-900 px-7 py-3 text-xs uppercase tracking-wider font-semibold text-white shadow-studio hover:bg-obsidian-800 transition"
+            className="inline-flex items-center gap-2 rounded-full bg-obsidian-950 px-7 py-3 text-xs tracking-wide font-semibold text-white shadow-studio hover:bg-obsidian-850 hover:shadow-studio-hover transition active:scale-98 cursor-pointer"
           >
             <StudioIcon name="sparkles" className="w-4 h-4 text-atelier-gold" />
             <span>{t('ไปห้องวิเคราะห์สีผิว', 'Go to Shade Studio')}</span>
@@ -249,7 +249,7 @@ Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${to
             </h2>
           </div>
           <span className="font-mono-telemetry text-xs text-obsidian-600">
-            {topMatch ? `${topMatch.shade.brand} • ${topMatch.shade.name}` : ''}
+            {topMatch ? `${topMatch.shade.brand} / ${topMatch.shade.name}` : ''}
           </span>
         </div>
 

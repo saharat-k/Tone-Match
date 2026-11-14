@@ -111,7 +111,7 @@ export async function exportBeautyPassportToPng(
   ctx.fillStyle = '#A1A1AA';
   ctx.font = '500 20px "Geist Mono", monospace';
   ctx.fillText(
-    `ITA: ${analysis.itaAngle ? `${analysis.itaAngle > 0 ? '+' : ''}${analysis.itaAngle.toFixed(1)}°` : 'N/A'} • CONFIDENCE: ${analysis.confidence.toUpperCase()}`,
+    `ITA: ${analysis.itaAngle ? `${analysis.itaAngle > 0 ? '+' : ''}${analysis.itaAngle.toFixed(1)}°` : 'N/A'}  /  CONFIDENCE: ${analysis.confidence.toUpperCase()}`,
     540,
     920
   );
@@ -165,7 +165,7 @@ export async function exportBeautyPassportToPng(
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '700 32px "Cormorant Garamond", serif';
-    ctx.fillText(`${topMatch.shade.brand} — ${topMatch.shade.name}`, 320, 1440);
+    ctx.fillText(`${topMatch.shade.brand}  /  ${topMatch.shade.name}`, 320, 1440);
 
     ctx.fillStyle = '#A1A1AA';
     ctx.font = '400 20px "Plus Jakarta Sans", sans-serif';
@@ -184,8 +184,8 @@ export async function exportBeautyPassportToPng(
   ctx.textAlign = 'center';
   ctx.fillStyle = '#71717A';
   ctx.font = '500 18px "Geist Mono", monospace';
-  ctx.fillText('100% CLIENT-SIDE ENCRYPTED • ZERO BIOMETRIC SERVER TRANSMISSION', 540, 1720);
-  ctx.fillText('DR. ELLIS MONK (CC BY 4.0) • THE PUDDING FOUNDATION DB', 540, 1755);
+  ctx.fillText('100% CLIENT-SIDE ENCRYPTED  /  ZERO BIOMETRIC SERVER TRANSMISSION', 540, 1720);
+  ctx.fillText('DR. ELLIS MONK (CC BY 4.0)  /  THE PUDDING FOUNDATION DB', 540, 1755);
 
   const dataUrl = canvas.toDataURL('image/png');
   canvas.width = 0;

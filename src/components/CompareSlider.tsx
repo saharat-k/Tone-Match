@@ -125,24 +125,24 @@ export function CompareSlider({
           if (e.key === 'ArrowRight') setPosition((p) => Math.min(100, p + 5));
         }}
       >
-        <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/90 bg-white/90 text-obsidian-900 shadow-md backdrop-blur-md transition-transform hover:scale-110 active:scale-95">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-white/95 text-obsidian-900 shadow-studio ring-1 ring-atelier-gold/40 backdrop-blur-md transition-transform hover:scale-110 active:scale-95">
           <svg
-            className="h-4 w-4 text-obsidian-700"
+            className="h-3.5 w-3.5 text-obsidian-800"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
             <polyline points="15 18 9 12 15 6" />
           </svg>
           <svg
-            className="h-4 w-4 -ml-2 text-obsidian-700"
+            className="h-3.5 w-3.5 -ml-1.5 text-obsidian-800"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           >

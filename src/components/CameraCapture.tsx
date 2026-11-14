@@ -119,7 +119,7 @@ export function CameraCapture({
           <button
             type="button"
             onClick={onStartCamera}
-            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-obsidian-900 px-6 py-3 text-xs uppercase tracking-wider font-semibold text-white shadow-studio hover:bg-obsidian-800 hover:shadow-studio-hover transition-all duration-200 active:scale-98 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-obsidian-950 px-6 py-3 text-xs tracking-wide font-semibold text-white shadow-studio hover:bg-obsidian-850 hover:shadow-studio-hover transition-all duration-200 active:scale-98 cursor-pointer"
           >
             <StudioIcon name="camera" className="w-4 h-4" />
             <span>{t('เปิดกล้องถ่ายภาพใบหน้า', 'Open Face Camera')}</span>
@@ -129,7 +129,7 @@ export function CameraCapture({
             <button
               type="button"
               onClick={onCapture}
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-obsidian-900 px-6 py-3 text-xs uppercase tracking-wider font-semibold text-white shadow-studio hover:bg-obsidian-800 hover:shadow-studio-hover transition-all duration-200 active:scale-98 cursor-pointer border border-emerald-500/30"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-obsidian-950 px-6 py-3 text-xs tracking-wide font-semibold text-white shadow-studio hover:bg-obsidian-850 hover:shadow-studio-hover transition-all duration-200 active:scale-98 cursor-pointer border border-emerald-500/30"
             >
               <StudioIcon name="sparkles" className="w-4 h-4 text-emerald-400" />
               <span>{t('กดถ่ายและวิเคราะห์ทันที', 'Capture & Analyze Now')}</span>

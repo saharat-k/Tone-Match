@@ -74,11 +74,11 @@ export function BeautyPassportCard({
         }}
         className={`relative overflow-hidden rounded-3xl chiseled-glass-dark border-2 ${foilClass} p-7 sm:p-9 text-white shadow-2xl transition-all duration-300`}
       >
-        {/* Specular Light Reflection Glare */}
+        {/* Specular Light Reflection & Prismatic Holographic Sheen */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-25 mix-blend-overlay transition-opacity"
+          className="pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay transition-opacity"
           style={{
-            background: `radial-gradient(circle at ${50 + tilt.x * 2}% ${50 - tilt.y * 2}%, rgba(255,255,255,0.8), transparent 60%)`,
+            background: `radial-gradient(circle at ${50 + tilt.x * 2}% ${50 - tilt.y * 2}%, rgba(255,255,255,0.85), transparent 55%), linear-gradient(${115 + tilt.x * 3}deg, transparent 20%, rgba(255,255,255,0.15) 45%, rgba(197,160,89,0.2) 50%, rgba(147,197,253,0.15) 55%, transparent 80%)`,
           }}
         />
 
@@ -174,7 +174,7 @@ export function BeautyPassportCard({
                   {t('เฉดรองพื้นที่ตรงที่สุด', 'Optimal Foundation Match')}
                 </div>
                 <div className="font-serif font-bold text-sm text-white">
-                  {topMatch.shade.brand} • {topMatch.shade.name}
+                  {topMatch.shade.brand} / {topMatch.shade.name}
                 </div>
               </div>
             </div>
@@ -186,8 +186,8 @@ export function BeautyPassportCard({
 
         {/* Action Bar: 1-Click Story Export */}
         <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[10px] font-mono-telemetry text-white/40">
-            100% CLIENT-SIDE ENCRYPTED
+          <div className="text-[10px] font-mono-telemetry text-white/50 tracking-wide">
+            Client-Side Biometric Isolation
           </div>
           <button
             type="button"

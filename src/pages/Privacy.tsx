@@ -10,8 +10,8 @@ export function Privacy(): JSX.Element {
       <div className="space-y-3">
         <div className="inline-flex items-center gap-2 rounded-full chiseled-glass px-4 py-1 text-xs font-semibold text-obsidian-800 shadow-2xs">
           <StudioIcon name="shield" className="w-3.5 h-3.5 text-emerald-600" />
-          <span className="font-mono-telemetry uppercase tracking-wider text-[11px]">
-            Privacy-by-Design & Open Data
+          <span className="font-mono-telemetry tracking-wide text-[11px] text-obsidian-700">
+            Biometric Privacy Architecture & Open Data
           </span>
         </div>
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-obsidian-900 tracking-tight">
