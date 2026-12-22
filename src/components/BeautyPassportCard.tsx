@@ -1,5 +1,5 @@
 import { useState, type JSX } from 'react';
-import type { AnalysisOutput, FoundationMatch } from '../lib/contracts';
+import type { AnalysisOutput, FoundationMatch, MakeupPalette } from '../lib/contracts';
 import { MONK_SCALE } from '../lib/color';
 import { useI18n } from '../lib/i18n';
 import { StudioIcon } from './icons/StudioIcons';
@@ -8,12 +8,16 @@ import { exportBeautyPassportToPng } from '../lib/exportCard';
 export interface BeautyPassportCardProps {
   analysis: AnalysisOutput;
   topMatch: FoundationMatch | null;
+  matches?: FoundationMatch[];
+  palette?: MakeupPalette;
   onExportStory?: () => void;
 }
 
 export function BeautyPassportCard({
   analysis,
   topMatch,
+  matches,
+  palette,
   onExportStory,
 }: BeautyPassportCardProps): JSX.Element {
   const { t, lang } = useI18n();
@@ -47,7 +51,10 @@ export function BeautyPassportCard({
       if (onExportStory) {
         onExportStory();
       } else {
-        const dataUrl = await exportBeautyPassportToPng(analysis, topMatch, lang);
+        const dataUrl = await exportBeautyPassportToPng(analysis, topMatch, lang, {
+          matches,
+          palette,
+        });
         if (dataUrl) {
           const a = document.createElement('a');
           a.href = dataUrl;

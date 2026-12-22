@@ -234,7 +234,12 @@ Top Match: ${topMatch ? `${topMatch.shade.brand} ${topMatch.shade.product} (${to
       </div>
 
       {/* Hero 3D Beauty Passport Card */}
-      <BeautyPassportCard analysis={analysis} topMatch={topMatch} />
+      <BeautyPassportCard
+        analysis={analysis}
+        topMatch={topMatch}
+        matches={matches}
+        palette={palette}
+      />
 
       {/* Embedded Live Drag-to-Compare Section */}
       <section className="chiseled-glass rounded-3xl p-6 sm:p-8 shadow-studio space-y-4">
